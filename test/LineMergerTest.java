@@ -15,10 +15,11 @@ class LineMergerTest {
 	
 	@Test
 	void testCompress() {
-		//Casos 1 - no hay nada que comprimir
+		//Casos 1 - no se juntan valores iguales
 		List<Block> compress1 = merger.getCompress(line(0,0,0,0));    //Caso limite, no se puede comprimir nada, hay solo 0s
 		assertEquals(0, compress1.size());
 		 
+		
 		List<Block> compress2 = merger.getCompress(line(0,0,0,2));    //Particion, se comprime el 2 y es el unico valor de la List
 		assertEquals(1, compress2.size());
 		assertEquals(2, compress2.get(0).getValue());
@@ -30,15 +31,32 @@ class LineMergerTest {
 		assertEquals(2, compress3.get(1).getValue());
 
 
-
-		List<Block> compress4 = merger.getCompress(line(2,8,4,2));     //Caso limite, no se puede comprimri nada, está la linea llena
+		List<Block> compress4 = merger.getCompress(line(2,8,4,2));     //Caso limite, no se puede comprimir nada, está la linea llena
 		assertEquals(4, compress4.size());
-		assertEquals(2, compress3.get(0).getValue());
-		assertEquals(8, compress3.get(1).getValue());
-		assertEquals(4, compress3.get(2).getValue());
-		assertEquals(2, compress3.get(3).getValue());
-
-
+		assertEquals(2, compress4.get(0).getValue());
+		assertEquals(8, compress4.get(1).getValue());
+		assertEquals(4, compress4.get(2).getValue());
+		assertEquals(2, compress4.get(3).getValue());
+		
+		
+		//Casos 2 - se juntan valores iguales
+		List<Block> compress5 = merger.getCompress(line(0,2,0,2));    //Particion, se comprimen y quedan uno al lado del otro dos bloques con valor igual 2
+		assertEquals(2, compress5.size());
+		assertEquals(2, compress5.get(0).getValue());
+		assertEquals(2, compress5.get(1).getValue());
+		
+		
+		List<Block> compress6 = merger.getCompress(line(0,4,4,2));    //Particion, se comprimen y quedan uno al lado del otro dos bloques con valor igual 4 y un blque valor 2 al final
+		assertEquals(3, compress6.size());
+		assertEquals(4, compress6.get(0).getValue());
+		assertEquals(4, compress6.get(1).getValue());
+		assertEquals(2, compress6.get(2).getValue());
+		
+		
+		List<Block> compress7 = merger.getCompress(line(2,0,0,2));    //Particion, se comprimen y quedan uno al lado del otro dos bloques con valor igual 2
+		assertEquals(2, compress7.size());
+		assertEquals(2, compress7.get(0).getValue());
+		assertEquals(2, compress7.get(1).getValue());
 	}
 
 }
