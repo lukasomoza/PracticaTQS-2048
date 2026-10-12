@@ -36,7 +36,16 @@ public class Block {
 	}
 	
 	@Override
-	public boolean equals(Object o);           //mismo objeto, mismo numero o diferente?
+	public boolean equals(Object o)           //mismo objeto, mismo numero o diferente?
+	{
+		if(this == o)
+			return true;
+		if(!(o instanceof Block))
+			return false;
+		Block other = (Block) o;
+		return other.value == this.value;
+			
+	}
 	
 	@Override
 	public int hashCode();
