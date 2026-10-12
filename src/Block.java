@@ -1,26 +1,23 @@
 
 public class Block {
-	private final int valor;
+	private final int value;                       //valor del bloque
 	
 	public Block();
-	public Block(int valor);
+	public Block(int value);
 	
-	public int getValor();
-	public void setValor(int valor);
+	public int getValue();
 	
-	public boolean canMergeWith(Block other);
-	public boolean isEmpty();
-	
+	public boolean canMergeWith(Block other);      //este bloque es fusionable con otro bloque?
+	public boolean isEmpty();                      //este bloque es 0?
 	
 	@Override
-	public boolean equals(Object o);
-	
+	public boolean equals(Object o);                //mismo objeto, mismo numero o diferente?
 	
 	@Override
 	public int hashCode();
 	
-	
 	private boolean invariant();
+	private static boolean isPowerOfTwo(int n) { return false; }    // 2, 4, 8, 16, 32...
 	
 	
 }
