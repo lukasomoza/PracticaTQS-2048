@@ -84,7 +84,26 @@ class LineMergerTest {
 		MergeResult r4 = merger.mergeLine(line(2,4,2,8));   //Caso limite, no se puede mover, ni mergea ni cambia
 		assertEquals(0,r4.points());
 		assertFalse(r4.changed());
+		
+		//Casos 2 - Se puede mergear
+		MergeResult r5 = merger.mergeLine(line(0,2,0,2));    //Particion, se mergean los 2s y se dejan a la punta izquierda
+		assertEquals(4,r5.points());
+		assertTrue(r5.changed());
+		
+		
+		MergeResult r6 = merger.mergeLine(line(0,4,4,2));   //Particion, se mergean los 4s del medio y se crea un nuevo bloque de valor 8 a la izquierda del todo y a su lado se desplazo el valor 2
+		assertEquals(8,r6.points());
+		assertTrue(r6.changed());
 
+		
+		MergeResult r7 = merger.mergeLine(line(2,0,0,2));   //Particion, se mergean los 2s de las puntas y se crea un nuevo bloque de valor 4 a la izquierda del todo
+		assertEquals(4,r7.points());
+		assertTrue(r7.changed());
+
+		
+		MergeResult r8 = merger.mergeLine(line(2,4,2,2));   //Caso limite, se mergean los 2s, puntuacio = 4 y se crea un nuevo 0 al final
+		assertEquals(4,r8.points());
+		assertTrue(r8.changed());
 	}
 
 }
