@@ -19,7 +19,12 @@ public class Block {
 	public int getValue() { return this.value; }
 	
 	public boolean canMergeWith(Block other);    //este bloque es fusionable con otro bloque?
-	public boolean isEmpty();                   //este bloque es 0?
+	public boolean isEmpty()	                 //este bloque es 0?
+	{
+		if(this.value != 0)
+			return false;
+		return true;
+	}
 	
 	@Override
 	public boolean equals(Object o);           //mismo objeto, mismo numero o diferente?
