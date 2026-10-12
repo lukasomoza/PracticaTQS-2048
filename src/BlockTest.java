@@ -20,5 +20,16 @@ class BlockTest {
 		
 		//No hay que testear mas casos, el invariant los cubre
 	}
+	
+	@Test 
+	void testIsEmpty()
+	{
+		//Comprobamos si el numero del bloque es 0, representación de vacío en el tablero
+		Block b1 = new Block(0);
+		assertEquals(true, b1.isEmpty());
+		
+		Block b2 = new Block(2);
+		assertEquals(false, b2.isEmpty());
+	}
 
 }
