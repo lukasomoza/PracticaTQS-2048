@@ -70,5 +70,17 @@ class BlockTest {
 		assertFalse(b1.equals("2"));  //Entrada invalida, objeto no perteneciente a la clase
 	}
 	
+	
+	@Test
+	void testHashCode()
+	{
+		Block b1 = new Block(2);
+		Block b2 = new Block(2);
+		Block b3 = new Block(4);
+		
+		assertEquals(b1.hashCode(), b2.hashCode());    //Particiom, mismos values tendran mismo hash code
+		assertEquals(b2.hashCode(), b3.hashCode());   //Particion, diferentes values, diferentes hash codes
+	}
+	
 
 }

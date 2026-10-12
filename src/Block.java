@@ -36,7 +36,7 @@ public class Block {
 	}
 	
 	@Override
-	public boolean equals(Object o)           //mismo objeto, mismo numero o diferente?
+	public boolean equals(Object o)           //mismo objeto, mismo numero o diferente/diferente clase?
 	{
 		if(this == o)
 			return true;
