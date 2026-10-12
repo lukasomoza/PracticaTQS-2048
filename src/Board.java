@@ -1,5 +1,7 @@
  import java.util.List;
  import java.util.ArrayList;
+ 
+ //Tablero del juego, comprueba funcionalidad e implementa la jugabilidad
 
 public class Board {
 	public static final int SIZE = 4;        //tamaño del tablero 

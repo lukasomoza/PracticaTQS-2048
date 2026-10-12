@@ -1,4 +1,6 @@
 
+//Clase que representa un bloque y sus funcionalidades
+
 public class Block {
 	private final int value;                       //valor del bloque
 	

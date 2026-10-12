@@ -1,6 +1,9 @@
 import java.util.List;
 import java.util.ArrayList;
  
+//Representa la logica del juego, cuando se gana o pierde, donde se inicializan los bloques
+//como se reinicia, se mueve o se comienza
+
 public class Game {
 	public static final int WIN_VALUE = 2048;
 	public static final int init_blocks = 2;
