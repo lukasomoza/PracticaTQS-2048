@@ -78,8 +78,10 @@ class BlockTest {
 		Block b2 = new Block(2);
 		Block b3 = new Block(4);
 		
-		assertEquals(b1.hashCode(), b2.hashCode());    //Particiom, mismos values tendran mismo hash code
-		assertEquals(b2.hashCode(), b3.hashCode());   //Particion, diferentes values, diferentes hash codes
+		assertEquals(b1.hashCode(), b2.hashCode());    //Particion, mismos values tendran mismo hash code
+		
+		boolean b2b3hash = b2.hashCode() == b3.hashCode();
+		assertFalse(b2b3hash);   //Particion, diferentes values, diferentes hash codes
 	}
 	
 

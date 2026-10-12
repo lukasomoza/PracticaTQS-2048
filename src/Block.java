@@ -48,7 +48,10 @@ public class Block {
 	}
 	
 	@Override
-	public int hashCode();
+	public int hashCode() 
+	{
+		return Integer.hashCode(value);
+	}
 	 
 	private boolean invariant()
 	{
