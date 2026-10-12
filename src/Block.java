@@ -18,7 +18,16 @@ public class Block {
 	
 	public int getValue() { return this.value; }
 	
-	public boolean canMergeWith(Block other);    //este bloque es fusionable con otro bloque?
+	public boolean canMergeWith(Block other)    //este bloque es fusionable con otro bloque?
+	{
+		if(other == null)
+			return false;
+		
+		if(other.getValue() == this.value && other.getValue() != 0)
+			return true;
+		return false;
+	}
+	
 	public boolean isEmpty()	                 //este bloque es 0?
 	{
 		if(this.value != 0)
