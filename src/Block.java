@@ -9,21 +9,37 @@ public class Block {
 		this.value = 0;
 	}
 	
-	public Block(int value);
+	public Block(int value)
+	{
+		assert invariant();
+		this.value = value; 	
+		assert invariant();
+	}
 	
 	public int getValue() { return this.value; }
 	
-	public boolean canMergeWith(Block other);      //este bloque es fusionable con otro bloque?
-	public boolean isEmpty();                      //este bloque es 0?
+	public boolean canMergeWith(Block other);    //este bloque es fusionable con otro bloque?
+	public boolean isEmpty();                   //este bloque es 0?
 	
 	@Override
-	public boolean equals(Object o);                //mismo objeto, mismo numero o diferente?
+	public boolean equals(Object o);           //mismo objeto, mismo numero o diferente?
 	
 	@Override
 	public int hashCode();
+	 
+	private boolean invariant()
+	{
+		 return value == 0 || isPowerOfTwo(value);
+	}
 	
-	private boolean invariant();
-	private static boolean isPowerOfTwo(int n) { return false; }    // 2, 4, 8, 16, 32...
+	private static boolean isPowerOfTwo(int block)   // 2, 4, 8, 16, 32...
+	{ 
+		if(block < 2)
+			return false;
+		while(block % 2 == 0)    //bucle, ya que solo valen potencias de 2, no valen solo numeros pares
+			block = block / 2;
+		return block == 1;
+	}    
 	
 	
 }
