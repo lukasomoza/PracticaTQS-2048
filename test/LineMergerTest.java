@@ -57,6 +57,11 @@ class LineMergerTest {
 		assertEquals(2, compress7.size());
 		assertEquals(2, compress7.get(0).getValue());
 		assertEquals(2, compress7.get(1).getValue());
+		
+		List<Block> compress8 = merger.getCompress(null);             //Caso limite, se pasa null como parametro
+		assertEquals(0, compress8.size());
+		
+		
 	}
 
 }

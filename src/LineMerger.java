@@ -11,6 +11,10 @@ public class LineMerger {
     private List<Block> compress(Block[] line)       //Devuelve lista solo con bloques no vacios de la linea
     {
     	List<Block> result = new ArrayList<>();
+
+    	if(line == null)
+    		return result;
+    	
     	for(int i = 0; i < line.length; i++)
     	{
     		if(!line[i].isEmpty())     //comprobamos que el value del block no sea un 0
