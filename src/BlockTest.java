@@ -47,8 +47,28 @@ class BlockTest {
 		assertEquals(false, b4.canMergeWith(b5)); //2 bloques vacios no se juntan
 		assertEquals(false, b4.canMergeWith(b3)); //bloque vacio y bloque con numero no se juntan
 		assertEquals(false, b3.canMergeWith(b4)); //al reves tampoco
-		assertEquals(false, b1.canMergeWith(null)); //entrada invalida
+		assertEquals(false, b1.canMergeWith(null)); //Entrada invalida
 
 	}
+	
+	@Test
+	void testEquals()
+	{
+		//Comprobamos si 2 bloques son iguales, su value
+		Block b1 = new Block(2);
+		Block b2 = new Block(2);
+		Block b3 = new Block(4);
+		Block b4 = new Block(0);
+		Block b5 = new Block(0);
+		
+		
+		assertTrue(b1.equals(b2));    //Particion, 2 bloques con el mismo valor son iguales
+		assertFalse(b2.equals(b3));   //Particion, 2 bloques con valores no iguales son diferentes
+		assertTrue(b4.equals(b5));    //Caso limite, 2 bloques de 0 aunque no se puedan fusionar son iguales
+		assertFalse(b1.equals(null)); //Caso limite, 1 bloque con numero y otro que apunta a null no son iguales
+		assertFalse(b4.equals(null)); //Caso limite, 1 bloque que apunta a null y otro tiene valor 0 no son iguales
+		assertFalse(b1.equals("2"));  //Entrada invalida, objeto no perteneciente a la clase
+	}
+	
 
 }
