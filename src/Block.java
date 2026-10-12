@@ -4,10 +4,14 @@
 public class Block {
 	private final int value;                       //valor del bloque
 	
-	public Block();
+	public Block()
+	{
+		this.value = 0;
+	}
+	
 	public Block(int value);
 	
-	public int getValue();
+	public int getValue() { return this.value; }
 	
 	public boolean canMergeWith(Block other);      //este bloque es fusionable con otro bloque?
 	public boolean isEmpty();                      //este bloque es 0?
