@@ -1,4 +1,5 @@
-import java.util.List;
+ import java.util.List;
+ import java.util.ArrayList;
 
 public class Board {
 	public static final int SIZE = 4;        //tamaño del tablero 
@@ -23,4 +24,5 @@ public class Board {
 	
 	private Block[] getLine(int i, Direction dir);
 	private void setLine(int i, Direction dir, Block[] line);   // vuelve a colocar la línea en el tablero	
+	private boolean invariant();
 }

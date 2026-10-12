@@ -1,6 +1,6 @@
 import java.util.List;
-import java.util.Random;
-
+import java.util.ArrayList;
+ 
 public class Game {
 	public static final int WIN_VALUE = 2048;
 	public static final int init_blocks = 2;
@@ -24,5 +24,7 @@ public class Game {
 	public boolean move(Direction dir);   //actualiza tablero, si cambia modifica score, comprueba gameOver y gameWon
 	public void generateRandomBlock();    //genera bloque random
 	public void restart();                //tablero nuevo y vuelta a empezar
+	
+	private boolean invariant();
 }
  
