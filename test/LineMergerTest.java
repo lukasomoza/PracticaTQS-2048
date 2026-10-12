@@ -60,8 +60,31 @@ class LineMergerTest {
 		
 		List<Block> compress8 = merger.getCompress(null);             //Caso limite, se pasa null como parametro
 		assertEquals(0, compress8.size());
+	}
+	
+	@Test
+	void testMergeLine()
+	{
+		//Casos 1 - No hay nada que mergear
+		MergeResult r = merger.mergeLine(line(0,0,0,0));    //Caso limite, no mergea, no cambia, solo 0s
+		assertEquals(0,r.points());
+		assertFalse(r.changed());
 		
 		
+		MergeResult r2 = merger.mergeLine(line(0,0,0,2));   //Particion, no mergea pero si que cambia, el 2 a la izquierda
+		assertEquals(0,r2.points());
+		assertTrue(r2.changed());
+
+		
+		MergeResult r3 = merger.mergeLine(line(0,4,0,2));   //Particion, no mergea pero si que cambia, el 4 y 2 a la izquierda
+		assertEquals(0,r3.points());
+		assertTrue(r3.changed());
+
+		
+		MergeResult r4 = merger.mergeLine(line(2,4,2,8));   //Caso limite, no se puede mover, ni mergea ni cambia
+		assertEquals(0,r4.points());
+		assertFalse(r4.changed());
+
 	}
 
 }
