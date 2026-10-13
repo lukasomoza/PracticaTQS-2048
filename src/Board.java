@@ -10,10 +10,14 @@ public class Board {
 	private LineMerger merger;               //atributo que unirá las filas o columnas dependiendo el movimineto
 	private int lastMovePoints;              //tiene los puntos que se ganaron en el ultimo movimiento
 	
-	public Board();                          //constructor del tablero
+	public Board() {
+		//constructor del tablero
+	}
 	public Board(int[][] otherBoardInts);        //construye el tablero a partir de otro tablero que le pasan como parámetro
 	
-	public Block getBlock(int fila, int columna);   
+	public Block getBlock(int fila, int columna) {
+		return null;
+	}
 	public void setBlock(int fila, int columna, Block b);
 	public int getLastMovePoints();
 	
