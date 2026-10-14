@@ -11,13 +11,20 @@ public class Board {
 	private int lastMovePoints;              //tiene los puntos que se ganaron en el ultimo movimiento
 	
 	public Board() {
-		//constructor del tablero
+		lastMovePoints = 0;
+		board = new Block[SIZE][SIZE];       // Se crea la matriz SIZExSIZE
+		for(int i = 0; i < SIZE; i++)        //recorremos el tablero
+		{
+			for(int j = 0; j < SIZE; j++)
+			{
+			board[i][j] = new Block();	     //Para cada cassila que crea un bloque.
+			}
+		}
+		assert invariant();
 	}
 	public Board(int[][] otherBoardInts);        //construye el tablero a partir de otro tablero que le pasan como parámetro
 	
-	public Block getBlock(int fila, int columna) {
-		return null;
-	}
+	public Block getBlock(int fila, int columna) {return board[fila][columna];}
 	public void setBlock(int fila, int columna, Block b);
 	public int getLastMovePoints();
 	
@@ -30,5 +37,27 @@ public class Board {
 	
 	private Block[] getLine(int i, Direction dir);
 	private void setLine(int i, Direction dir, Block[] line);   // vuelve a colocar la línea en el tablero	
-	private boolean invariant();
+	
+	private boolean invariant() {       //el tablero siempre existe, es SIZE*SIZE y no tiene casillas null
+        if(board == null)               //el tablero no se ha creado
+                return false;
+
+        if(board.length != SIZE)        //el tablero no tiene SIZE filas
+                return false;
+
+        for(int i = 0; i < SIZE; i++)
+        {
+                if(board[i] == null || board[i].length != SIZE)   //la fila no existe o no tiene SIZE columnas
+                        return false;
+
+                for(int j = 0; j < SIZE; j++)
+                {
+                        if(board[i][j] == null)     //hay una casilla sin bloque
+                                return false;
+                }
+        }
+
+        return true;                    //se cumplen todas las condiciones
+	}
+	
 }
