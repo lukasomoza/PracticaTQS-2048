@@ -14,5 +14,21 @@ class BoardTest {
 		assertTrue(board.getBlock(3, 0).isEmpty());
 		assertTrue(board.getBlock(3, 3).isEmpty());
 	}
+	
+	@Test
+	void testBoard() {
+		Board board = new Board();
+		
+		//testeamos algunos casos para ver que se crea todo bien.
+		assertTrue(board.getBlock(0, 0).isEmpty());
+		assertNotNull(board.getBlock(0, 0));
+		assertTrue(board.getBlock(1, 2).isEmpty());
+		assertNotNull(board.getBlock(1, 2));
+		assertTrue(board.getBlock(0, 3).isEmpty());
+		assertNotNull(board.getBlock(0, 3));
+		assertTrue(board.getBlock(3, 3).isEmpty());
+		assertNotNull(board.getBlock(3, 3));
+		
+	}
 
 }
