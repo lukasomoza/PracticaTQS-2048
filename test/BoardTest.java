@@ -87,7 +87,23 @@ class BoardTest {
 		assertTrue(board.isFull());     //Particion: Tablero lleno
 		
 		board.setBlock(3, 3, new Block());
-		assertFalse(board.isFull());    //Valor frontera: Falta una casilla
+		assertFalse(board.isFull());    //Valor frontera: Falta una casilla y loop testing: 16 iteraciones(casilla vacia en 3,3)
+		
+		board.setBlock(3, 3, new Block(2));  //volvemos a poner un valor en (3,3)
+		board.setBlock(0, 0, new Block());   //Loop testing: 1 iteracion(casilla vacia en 0,0)
+		assertFalse(board.isFull());
+		
+		board.setBlock(0, 0, new Block(2));  //volvemos a poner un valor en (0,0)
+		board.setBlock(0, 1, new Block());   //Loop testing: 2 iteraciones(casilla vacia en 0,1)
+		assertFalse(board.isFull());
+		
+		board.setBlock(0, 1, new Block(2));  //volvemos a poner un valor en (0,1)
+		board.setBlock(1, 2, new Block());   //Loop testing: 7 iteracion(casilla vacia en 1,2)
+		assertFalse(board.isFull());
+		
+		board.setBlock(1, 2, new Block(2));  //volvemos a poner un valor en (1,2)
+		board.setBlock(3, 2, new Block());   //Loop testing: 15 iteracion(casilla vacia en 3,2)
+		assertFalse(board.isFull());
 	}
 
 }
