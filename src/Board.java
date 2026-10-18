@@ -34,7 +34,15 @@ public class Board {
 	
 	public boolean isFull()                 //comprueba que el tablero esté lleno
 	{
-		return false;
+		assert invariant();
+		
+		for(int i = 0; i < SIZE; i++) {
+			for(int j = 0; j < SIZE; j++) {
+				if(board[i][j].isEmpty())   //Comprueba si cada bloque esta vacio
+					return false;
+			}
+		}
+		return true;
 	}
 	public List<int[]> getEmptyCells();       //devuelve las casillas que estan vacias
 	public boolean contains(int value);       //true si hay ya una casilla con ese valor 
