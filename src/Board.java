@@ -25,7 +25,11 @@ public class Board {
 	public Board(int[][] otherBoardInts);        //construye el tablero a partir de otro tablero que le pasan como parámetro
 	
 	public Block getBlock(int fila, int columna) {return board[fila][columna];}
-	public void setBlock(int fila, int columna, Block b) {board[fila][columna] = b;}	
+	public void setBlock(int fila, int columna, Block b) {
+		assert(fila >= 0 && fila <= SIZE - 1 && columna >=0 && columna <= SIZE -1 && b != null);     //Precondición: Filas y columnas dentro del tablero y bloque que no sea null
+		board[fila][columna] = b;
+		
+	}	
 	public int getLastMovePoints();
 	
 	public boolean isFull();                  //comprueba que el tablero esté lleno
