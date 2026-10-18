@@ -3,7 +3,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class BoardTest {
-
+	
 	@Test
 	void testgetBlock() {
 		Board board = new Board(); //creamos un tablero
@@ -30,6 +30,16 @@ class BoardTest {
 		assertNotNull(board.getBlock(3, 3));
 	}
 	
+	private boolean saltaAssertSetBlock(Board board,int fila, int columna, Block b) //creamos esta funcion para no tener que repetir codigo en cada try/catch
+	{
+		try {
+			board.setBlock(fila, columna,b);   //intenta llamar a setBlock con esa fila y columna
+			return false;                    //si llega aquí, NO ha saltado ningún error → devuelve false
+		} catch (AssertionError e) {
+			return true;                     //si ha saltado el assert, viene aquí → devuelve true
+		}
+	}
+
 	@Test
 	void testsetBlock() {
 		Board board = new Board();  // cramos el tablero
@@ -52,6 +62,12 @@ class BoardTest {
 		
 		board.setBlock(1, 2, b3);
 		assertEquals(8,board.getBlock(1, 2).getValue() );   //Sobrescribir una casilla ocupada
+		
+		assertTrue(saltaAssertSetBlock(board,-1,0,b1));     //Mirar si salta la precondición de que los elements no sean negativos, probamos con fila -1
+		assertTrue(saltaAssertSetBlock(board,4,0,b1));      //Valor limit:con fila 4
+		assertTrue(saltaAssertSetBlock(board,0,-1,b1));     //Valor limit:columna -1
+		assertTrue(saltaAssertSetBlock(board,0,4,b1));      //Valor limit:columna 4
+		assertTrue(saltaAssertSetBlock(board,1,0,null));    //Precondición:probamos cuando el bloque es null
 	}
 
 }
