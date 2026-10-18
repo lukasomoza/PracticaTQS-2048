@@ -32,7 +32,10 @@ public class Board {
 	}	
 	public int getLastMovePoints();
 	
-	public boolean isFull();                  //comprueba que el tablero esté lleno
+	public boolean isFull()                 //comprueba que el tablero esté lleno
+	{
+		return false;
+	}
 	public List<int[]> getEmptyCells();       //devuelve las casillas que estan vacias
 	public boolean contains(int value);       //true si hay ya una casilla con ese valor 
 	public boolean canMove();    			  //true si hay alguna casilla vacía o dos vecinas iguales

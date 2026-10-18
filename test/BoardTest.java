@@ -69,5 +69,25 @@ class BoardTest {
 		assertTrue(saltaAssertSetBlock(board,0,4,b1));      //Valor limit:columna 4
 		assertTrue(saltaAssertSetBlock(board,1,0,null));    //Precondición:probamos cuando el bloque es null
 	}
+	
+	private void llenarTablero(Board board) {       //Función que llena el tablero de 2
+		for(int i = 0; i < Board.SIZE ; i++) {
+			for(int j = 0; j < Board.SIZE; j++) {
+				board.setBlock(i, j, new Block(2));
+			}
+		}
+	}
+
+	@Test
+	void testIsFull() {
+		Board board = new Board();
+		assertFalse(board.isFull());    //Partición: Tablero vacío
+		
+		llenarTablero(board);           //Llenamos el tablero
+		assertTrue(board.isFull());     //Particion: Tablero lleno
+		
+		board.setBlock(3, 3, new Block());
+		assertFalse(board.isFull());    //Valor frontera: Falta una casilla
+	}
 
 }
