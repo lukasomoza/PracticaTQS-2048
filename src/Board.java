@@ -46,7 +46,10 @@ public class Board {
 	}
 	public List<int[]> getEmptyCells();       //devuelve las casillas que estan vacias
 	public boolean contains(int value);       //true si hay ya una casilla con ese valor 
-	public boolean canMove();    			  //true si hay alguna casilla vacía o dos vecinas iguales
+	public boolean canMove()    			  //true si hay alguna casilla vacía o dos vecinas iguales
+	{
+		return false;
+	}
 	public boolean move(Direction dir);       //extrae, fusiona y coloca fila/columna, devuelve true si cambió para actualizar puntos
 	public int[][] toInts();                  //devuelve tablero como ints
 	

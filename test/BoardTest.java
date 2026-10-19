@@ -105,5 +105,33 @@ class BoardTest {
 		board.setBlock(3, 2, new Block());   //Loop testing: 15 iteracion(casilla vacia en 3,2)
 		assertFalse(board.isFull());
 	}
+	
+	private void llenarSinParejas(Board board) {       //Función que llena el tablero pero sin parejas
+		for(int i = 0; i < Board.SIZE ; i++) {
+			for(int j = 0; j < Board.SIZE; j++) {
+				if((i+j)%2 == 0)
+					board.setBlock(i, j, new Block(2));
+				else
+					board.setBlock(i, j, new Block(4));
+			}
+		}
+	}
+	@Test
+	void testCanMove() {
+		Board board = new Board();
+		assertTrue(board.canMove());      //Partición: Tablero vacio
+		
+		llenarSinParejas(board);          //Llenamos el tablero sin parejas
+		assertFalse(board.canMove());     //Partición: Tablero lleno sin parejas(Game Over)
+		
+		board.setBlock(0, 0, new Block(8));
+		board.setBlock(0, 1, new Block(8)); //creamos una pareja
+		assertTrue(board.canMove());      //Partición: Tablero lleno con pareja horizontal
+		
+		llenarSinParejas(board);
+		board.setBlock(0, 0, new Block(8));
+		board.setBlock(1,0, new Block(8));
+		assertTrue(board.canMove());      //Partición: Tablero lleno con pareja vertical
+	}
 
 }
