@@ -30,7 +30,7 @@ class BoardTest {
 		assertNotNull(board.getBlock(3, 3));
 	}
 	
-	private boolean saltaAssertSetBlock(Board board,int fila, int columna, Block b) //creamos esta funcion para no tener que repetir codigo en cada try/catch
+	private boolean jumpAssertSetBlock(Board board,int fila, int columna, Block b) //creamos esta funcion para no tener que repetir codigo en cada try/catch
 	{
 		try {
 			board.setBlock(fila, columna,b);   //intenta llamar a setBlock con esa fila y columna
@@ -63,11 +63,11 @@ class BoardTest {
 		board.setBlock(1, 2, b3);
 		assertEquals(8,board.getBlock(1, 2).getValue() );   //Sobrescribir una casilla ocupada
 		
-		assertTrue(saltaAssertSetBlock(board,-1,0,b1));     //Mirar si salta la precondición de que los elements no sean negativos, probamos con fila -1
-		assertTrue(saltaAssertSetBlock(board,4,0,b1));      //Valor limit:con fila 4
-		assertTrue(saltaAssertSetBlock(board,0,-1,b1));     //Valor limit:columna -1
-		assertTrue(saltaAssertSetBlock(board,0,4,b1));      //Valor limit:columna 4
-		assertTrue(saltaAssertSetBlock(board,1,0,null));    //Precondición:probamos cuando el bloque es null
+		assertTrue(jumpAssertSetBlock(board,-1,0,b1));     //Mirar si salta la precondición de que los elements no sean negativos, probamos con fila -1
+		assertTrue(jumpAssertSetBlock(board,4,0,b1));      //Valor limit:con fila 4
+		assertTrue(jumpAssertSetBlock(board,0,-1,b1));     //Valor limit:columna -1
+		assertTrue(jumpAssertSetBlock(board,0,4,b1));      //Valor limit:columna 4
+		assertTrue(jumpAssertSetBlock(board,1,0,null));    //Precondición:probamos cuando el bloque es null
 	}
 	
 	private void llenarTablero(Board board) {       //Función que llena el tablero de 2
@@ -120,18 +120,37 @@ class BoardTest {
 	void testCanMove() {
 		Board board = new Board();
 		assertTrue(board.canMove());      //Partición: Tablero vacio
-		
+
 		llenarSinParejas(board);          //Llenamos el tablero sin parejas
 		assertFalse(board.canMove());     //Partición: Tablero lleno sin parejas(Game Over)
-		
+
 		board.setBlock(0, 0, new Block(8));
 		board.setBlock(0, 1, new Block(8)); //creamos una pareja
 		assertTrue(board.canMove());      //Partición: Tablero lleno con pareja horizontal
-		
+
 		llenarSinParejas(board);
 		board.setBlock(0, 0, new Block(8));
 		board.setBlock(1,0, new Block(8));
 		assertTrue(board.canMove());      //Partición: Tablero lleno con pareja vertical
+
+		llenarSinParejas(board);
+		board.setBlock(1, 2, new Block());    //vaciamos una sola casilla
+		assertTrue(board.canMove());          //Valor frontera: lleno sin parejas salvo una casilla vacía
+
+		llenarSinParejas(board);
+		board.setBlock(3, 3, new Block());    //vaciamos solo la última casilla
+		assertTrue(board.canMove());          //Valor límit: casilla vacía en la última posición (3,3)
+
+		llenarSinParejas(board);
+		board.setBlock(3, 2, new Block(8));
+		board.setBlock(3, 3, new Block(8));   //pareja en la última fila
+		assertTrue(board.canMove());          //Valor límit: pareja horizontal en el borde inferior
+
+		llenarSinParejas(board);
+		board.setBlock(2, 3, new Block(8));
+		board.setBlock(3, 3, new Block(8));   //pareja en la última columna
+		assertTrue(board.canMove());          //Valor límit: pareja vertical en el borde derecho     
+
 	}
 
 }
