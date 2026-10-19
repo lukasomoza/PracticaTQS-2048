@@ -52,8 +52,8 @@ public class Board {
 		for(int i = 0;i < SIZE; i++)
 		{
 			for(int j = 0;j < SIZE; j++) {
-				if(board[i][j].getValue() == 0 || board[i][j].getValue() == board[i+1][j].getValue()|| board[i][j].getValue() == board[i-1][j].getValue()
-						|| board[i][j].getValue() == board[i][j+1].getValue()|| board[i][j].getValue() == board[i][j-1].getValue())
+				if(board[i][j].isEmpty()||(i+1 < SIZE && board[i][j].canMergeWith(board[i+1][j]))
+						||(j+1 < SIZE && board[i][j].canMergeWith(board[i][j+1])))
 					return true;
 				
 			}
