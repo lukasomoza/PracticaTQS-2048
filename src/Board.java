@@ -48,6 +48,16 @@ public class Board {
 	public boolean contains(int value);       //true si hay ya una casilla con ese valor 
 	public boolean canMove()    			  //true si hay alguna casilla vacía o dos vecinas iguales
 	{
+		assert invariant();
+		for(int i = 0;i < SIZE; i++)
+		{
+			for(int j = 0;j < SIZE; j++) {
+				if(board[i][j].getValue() == 0 || board[i][j].getValue() == board[i+1][j].getValue()|| board[i][j].getValue() == board[i-1][j].getValue()
+						|| board[i][j].getValue() == board[i][j+1].getValue()|| board[i][j].getValue() == board[i][j-1].getValue())
+					return true;
+				
+			}
+		}
 		return false;
 	}
 	public boolean move(Direction dir);       //extrae, fusiona y coloca fila/columna, devuelve true si cambió para actualizar puntos
