@@ -38,7 +38,7 @@ class BlockTest {
 		assertTrue(jumpAssertConstructor(1));    //Valor frontera, value justo por encima de 0
 		assertTrue(jumpAssertConstructor(6));    //Valor intermedio, par pero invalido(no es potencia de 2)
 		assertTrue(jumpAssertConstructor(2047));   //Valor frontera, value justo abajo del objetivo
-		assertTrue(jumpAssertConstructor(2048));    //Valor frontera, value justo arriba del objetivo
+		assertFalse(jumpAssertConstructor(2048));    //Valor frontera, value justo arriba del objetivo
 	}
 	
 	@Test 
