@@ -152,5 +152,19 @@ class BoardTest {
 		assertTrue(board.canMove());          //Valor límit: pareja vertical en el borde derecho     
 
 	}
+	
+	@Test
+	void testGetEmptyCells(){
+		Board board =  new Board();
+		
+		assertEquals(16,board.getEmptyCells().size());   //PArtición: Si el tablero esta vacio
+		
+		llenarTablero(board);
+		assertEquals(0,board.getEmptyCells().size());    //Partición: si el tablero esta lleno
+		
+		board.setBlock(1, 2, new Block());
+		assertArrayEquals(new int[]{1,2}, board.getEmptyCells().get(0)); //Valor limite: Si una posicion esta vacia.	
+		assertEquals(1, board.getEmptyCells().size());
+	}
 
 }

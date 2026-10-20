@@ -6,6 +6,7 @@
 public class Board {
 	public static final int SIZE = 4;        //tamaño del tablero 
 
+
 	private Block[][] board;                 //tablero del juego, matriz de "Blocks" 4*4 [FILAS][COLUMNAS]
 	private LineMerger merger;               //atributo que unirá las filas o columnas dependiendo el movimineto
 	private int lastMovePoints;              //tiene los puntos que se ganaron en el ultimo movimiento
@@ -44,7 +45,10 @@ public class Board {
 		}
 		return true;
 	}
-	public List<int[]> getEmptyCells();       //devuelve las casillas que estan vacias
+	public List<int[]> getEmptyCells()       //devuelve las casillas que estan vacias
+	{
+		return new ArrayList<>();
+	}
 	public boolean contains(int value);       //true si hay ya una casilla con ese valor 
 	public boolean canMove()    			  //true si hay alguna casilla vacía o dos vecinas iguales
 	{
