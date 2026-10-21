@@ -157,14 +157,24 @@ class BoardTest {
 	void testGetEmptyCells(){
 		Board board =  new Board();
 		
-		assertEquals(16,board.getEmptyCells().size());   //PArtición: Si el tablero esta vacio
+		assertEquals(16,board.getEmptyCells().size());   //Partición: Si el tablero esta vacio
 		
 		llenarTablero(board);
 		assertEquals(0,board.getEmptyCells().size());    //Partición: si el tablero esta lleno
 		
 		board.setBlock(1, 2, new Block());
-		assertArrayEquals(new int[]{1,2}, board.getEmptyCells().get(0)); //Valor limite: Si una posicion esta vacia.	
 		assertEquals(1, board.getEmptyCells().size());
+		assertArrayEquals(new int[]{1,2}, board.getEmptyCells().get(0)); //Valor limite: Si una posicion esta vacia.	
+		
+		llenarTablero(board);
+		board.setBlock(2, 1, new Block());              //Vaciamos un bloque de la mitad
+		board.setBlock(0, 0, new Block());              //Vaciamos el primer bloque
+		board.setBlock(3, 3, new Block());              //Vaciamos el ultimo bloque
+		assertEquals(3,board.getEmptyCells().size());
+		assertArrayEquals(new int[] {0,0},board.getEmptyCells().get(0));
+		assertArrayEquals(new int[] {2,1},board.getEmptyCells().get(1));
+		assertArrayEquals(new int[] {3,3},board.getEmptyCells().get(2));  //Partición: Tablero llenos menos tres posiciones, primera, mitad y ultima.
 	}
+	
 
 }
