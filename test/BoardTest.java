@@ -187,7 +187,15 @@ class BoardTest {
             return true;
     }
 	
-	
+	private boolean assertjumpBoard(int[][] otherBoardInts) {
+		try {
+			new Board(otherBoardInts);   //pruebas el constructor
+			return false;            //Si llega hasat aqui false
+		}catch(AssertionError e) {   // si caza el error
+		return true;                 //returna true;
+		}
+	}
+    
     @Test
     void testBoardOthers() {
 
@@ -220,7 +228,50 @@ class BoardTest {
     			{2,4,2,4},
     			{4,2,4,2048} };
     	assertTrue(sameBoard(unCero, new Board(unCero)));     //Valor frontera: un solo cero en la primera casilla y 2048 en la última
+    	
+    	int[][] tresXcuatro = { {0,0,0,0},
+    			{0,0,0,0},
+    			{0,0,0,0}};
+    	assertTrue(assertjumpBoard(tresXcuatro));             //Precondición: Valor filas incorrecto
+    	
+    	int[][] cuatroXtres = { {0,0,0},
+    			{0,0,0},
+    			{0,0,0},
+    			{0,0,0}};
+    	assertTrue(assertjumpBoard(cuatroXtres));             //Precondición: Valor columnas incorrecto
+    	
+    	int[][] cincoXcuatro = { {0,0,0,0},
+    			{0,0,0,0},
+    			{0,0,0,0},
+    			{0,0,0,0},
+    			{0,0,0,0}};
+    	assertTrue(assertjumpBoard(cincoXcuatro));             //Precondición: matriz 5X4
+    	
+    	int[][] cuatroXcinco = { {0,0,0,0,0},
+    			{0,0,0,0,0},
+    			{0,0,0,0,0},
+    			{0,0,0,0,0}};
+    	assertTrue(assertjumpBoard(cuatroXcinco));             //Precondición: matriz 4X5
+    	
+    	int[][] error = null;
+    	assertTrue(assertjumpBoard(error));                    //Precondición: tablero null
+    	
+    	int[][] filaNull = { {0,0,0,0},
+    			null,
+    			{0,0,0,0},
+    			{0,0,0,0} };
+    	assertTrue(assertjumpBoard(filaNull));                //Precondición: fila null
+    	
+    	int[][] invalidos = { {2,4,-1,0},
+    			{8,0,3,0},
+    			{0,0,0,0},
+    			{0,1,0,0} };
+    	assertTrue(assertjumpBoard(invalidos));               //Precondición: matriz con valores invalidos
+    	
+    	
+    	
     }
 
 
 }
+
