@@ -24,31 +24,30 @@ public class Board {
 		assert invariant();
 	}
 	private boolean Valid(int[][] otherBoard ) {
-		if(otherBoard == null || otherBoard.length > SIZE)
+		if(otherBoard == null || otherBoard.length != SIZE)  // comprobar si matriz no es null y que las filas son SIZE
 			return false;
 		for(int i = 0; i < SIZE; i++)
 		{
-			if(otherBoard[i].length > SIZE)
-			return false;
-			for(int j = 0; j < SIZE;j++) {
-				if(new Block(otherBoard[i][j]) == null)
-					return false;
-			}
+			if(otherBoard[i] == null || otherBoard[i].length != SIZE) // comprobar que una fila entera no es null y que las columnas son SIZE
+				return false;
 		}
+
 		return true;
 	}
 	
 	public Board(int[][] otherBoardInts)       //construye el tablero a partir de otro tablero que le pasan como parámetro
 	{
-		assert(Valid(otherBoardInts));
+		assert(Valid(otherBoardInts));         //Precondición
+		lastMovePoints = 0;
+		board = new Block[SIZE][SIZE];
 		for(int i = 0; i < SIZE; i++)        //recorremos el tablero
 		{
 			for(int j = 0; j < SIZE; j++)
 			{
-				this.setBlock(i, j, new Block(otherBoardInts[i][j]));
+				this.setBlock(i, j, new Block(otherBoardInts[i][j]));  // añadimos el bloque de un tablero al otro.
 			}
-		}
-		assert invariant();
+		} 
+		assert invariant();                   //Comprobamos que todo este bien
 	}
 	
 	public Block getBlock(int fila, int columna) {return board[fila][columna];}
