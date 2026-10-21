@@ -47,15 +47,16 @@ public class Board {
 	}
 	public List<int[]> getEmptyCells()       //devuelve las casillas que estan vacias
 	{
-		ArrayList<int[]> list = new ArrayList();
+		ArrayList<int[]> list = new ArrayList<>();
 		
 		for(int i = 0;i < SIZE; i++)
 		{
 			for(int j = 0;j < SIZE; j++) {
-				if(board[i][j].isEmpty())
-					list.add(i,j);
+				if(board[i][j].isEmpty())    //Comprobamos si la posición esta vacia
+					list.add(new int[] {i,j}); // Añadimos la posición a la lista
 			}
 		}
+		return list;
 	}
 	public boolean contains(int value);       //true si hay ya una casilla con ese valor 
 	public boolean canMove()    			  //true si hay alguna casilla vacía o dos vecinas iguales
