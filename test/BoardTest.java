@@ -177,7 +177,7 @@ class BoardTest {
 	}
 	
 	//Devuelve true si cada casilla del tablero tiene el mismo valor que la matriz
-    private boolean mismoTablero(int[][] matriz, Board board) {
+    private boolean sameBoard(int[][] matriz, Board board) {
             for(int i = 0; i < Board.SIZE; i++) {
                     for(int j = 0; j < Board.SIZE; j++) {
                             if(board.getBlock(i, j).getValue() != matriz[i][j])
@@ -190,37 +190,36 @@ class BoardTest {
 	
     @Test
     void testBoardOthers() {
-    	Board board = new Board();
 
     	int[][] ceros = { {0,0,0,0},
     			{0,0,0,0},
     			{0,0,0,0},
     			{0,0,0,0} };
-    	assertTrue(mismoTablero(ceros, new Board(ceros)));       //Partición: matriz todo ceros (tablero vacío)
+    	assertTrue(sameBoard(ceros, new Board(ceros)));       //Partición: matriz todo ceros (tablero vacío)
 
     	int[][] lleno = { {2,4,2,4},
     			{4,2,4,2},
     			{2,4,2,4},
     			{4,2,4,2} };
-    	assertTrue(mismoTablero(lleno, new Board(lleno)));       //Partición: matriz sin ceros (tablero lleno)
+    	assertTrue(sameBoard(lleno, new Board(lleno)));       //Partición: matriz sin ceros (tablero lleno)
 
     	int[][] mezcla = { {2,   0, 4,  0},
     			{0,   8, 0, 16},
     			{32,  0, 0,  0},
     			{0, 128, 0, 64} };
-    	assertTrue(mismoTablero(mezcla, new Board(mezcla)));     //Partición: mezcla de ceros y valores (no simétrica)
+    	assertTrue(sameBoard(mezcla, new Board(mezcla)));     //Partición: mezcla de ceros y valores (no simétrica)
 
     	int[][] unValor = { {0,0,0,0},
     			{0,0,0,0},
     			{0,0,0,0},
     			{0,0,0,2} };
-    	assertTrue(mismoTablero(unValor, new Board(unValor)));   //Valor frontera: un solo valor (2, el mínimo) en la última casilla
+    	assertTrue(sameBoard(unValor, new Board(unValor)));   //Valor frontera: un solo valor (2, el mínimo) en la última casilla
 
     	int[][] unCero = { {0,4,2,4},
     			{4,2,4,2},
     			{2,4,2,4},
     			{4,2,4,2048} };
-    	assertTrue(mismoTablero(unCero, new Board(unCero)));     //Valor frontera: un solo cero en la primera casilla y 2048 en la última
+    	assertTrue(sameBoard(unCero, new Board(unCero)));     //Valor frontera: un solo cero en la primera casilla y 2048 en la última
     }
 
 

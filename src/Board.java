@@ -23,9 +23,32 @@ public class Board {
 		}
 		assert invariant();
 	}
+	private boolean Valid(int[][] otherBoard ) {
+		if(otherBoard == null || otherBoard.length > SIZE)
+			return false;
+		for(int i = 0; i < SIZE; i++)
+		{
+			if(otherBoard[i].length > SIZE)
+			return false;
+			for(int j = 0; j < SIZE;j++) {
+				if(new Block(otherBoard[i][j]) == null)
+					return false;
+			}
+		}
+		return true;
+	}
+	
 	public Board(int[][] otherBoardInts)       //construye el tablero a partir de otro tablero que le pasan como parámetro
 	{
-		 this();
+		assert(Valid(otherBoardInts));
+		for(int i = 0; i < SIZE; i++)        //recorremos el tablero
+		{
+			for(int j = 0; j < SIZE; j++)
+			{
+				this.setBlock(i, j, new Block(otherBoardInts[i][j]));
+			}
+		}
+		assert invariant();
 	}
 	
 	public Block getBlock(int fila, int columna) {return board[fila][columna];}
