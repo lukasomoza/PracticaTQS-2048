@@ -23,7 +23,10 @@ public class Board {
 		}
 		assert invariant();
 	}
-	public Board(int[][] otherBoardInts);        //construye el tablero a partir de otro tablero que le pasan como parámetro
+	public Board(int[][] otherBoardInts)       //construye el tablero a partir de otro tablero que le pasan como parámetro
+	{
+		 this();
+	}
 	
 	public Block getBlock(int fila, int columna) {return board[fila][columna];}
 	public void setBlock(int fila, int columna, Block b) {
