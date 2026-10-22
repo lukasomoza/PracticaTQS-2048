@@ -84,6 +84,7 @@ public class Board {
 		return list;
 	}
 	public boolean contains(int value);       //true si hay ya una casilla con ese valor 
+	
 	public boolean canMove()    			  //true si hay alguna casilla vacía o dos vecinas iguales
 	{
 		assert invariant();
@@ -99,7 +100,20 @@ public class Board {
 		return false;
 	}
 	public boolean move(Direction dir);       //extrae, fusiona y coloca fila/columna, devuelve true si cambió para actualizar puntos
-	public int[][] toInts();                  //devuelve tablero como ints
+	
+	public int[][] toInts()                   //devuelve tablero como ints
+	{
+		assert invariant();
+		int[][] matrix = new int[SIZE][SIZE];
+		
+		for(int i = 0; i < SIZE; i++) {
+			for(int j = 0; j < SIZE; j++)
+			{
+				matrix[i][j] = board[i][j].getValue();
+			}
+		}
+		return matrix;
+	}
 	
 	private Block[] getLine(int i, Direction dir);
 	private void setLine(int i, Direction dir, Block[] line);   // vuelve a colocar la línea en el tablero	
