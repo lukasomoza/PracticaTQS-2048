@@ -25,18 +25,33 @@ public class Game {
 	}
 	
 	
-	public Game(int score, Board board, RandomGenerator random);
+	public Game(int score, Board board, RandomGenerator random)
+	{
+		assert score >= 0 && board != null && random != null;	//precondiciones
+		
+		this.score = score;
+		this.board = board; 
+		this.random = random;
+		gameOver = false;
+		gameWon = false;
+		
+		assert invariant();      //postcondicion
+	}
 	
-	public int getScore();
-	public boolean isGameWon();
-	public boolean isGameOver();
-	public Board getBoard();
+	public int getScore() { return this.score; }
+	public boolean isGameWon() { return this.gameWon; }
+	public boolean isGameOver() { return this.gameOver; }
+	public Board getBoard() { return this.board; }
 	
 	public void start();                  //partida empieza desde 0 con los 2 bloques iniciales
 	public boolean move(Direction dir);   //actualiza tablero, si cambia modifica score, comprueba gameOver y gameWon
 	public void generateRandomBlock();    //genera bloque random
 	public void restart();                //tablero nuevo y vuelta a empezar
 	
-	private boolean invariant();
+	private boolean invariant()
+	{
+		return score >= 0 && board != null && random != null;
+
+	}
 }
  
