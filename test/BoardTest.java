@@ -268,10 +268,41 @@ class BoardTest {
     			{0,1,0,0} };
     	assertTrue(assertjumpBoard(invalidos));               //Precondición: matriz con valores invalidos
     	
-    	
-    	
     }
 
+    @Test
+    void testToInts() {
+    	
+    	int[][] ceros = { {0,0,0,0},
+    			{0,0,0,0},
+    			{0,0,0,0},
+    			{0,0,0,0} };
+    	assertArrayEquals(ceros, new Board(ceros).toInts());  //Partición: matriz todo ceros (tablero vacío)
+    	
+    	int[][] lleno = { {2,4,2,4},
+    			{4,2,4,2},
+    			{2,4,2,4},
+    			{4,2,4,2} };
+    	assertArrayEquals(lleno, new Board(lleno).toInts());  //Partición: matriz sin ceros (tablero lleno)
+    	
+    	int[][] mezcla = { {2,   0, 4,  0},
+    			{0,   8, 0, 16},
+    			{32,  0, 0,  0},
+    			{0, 128, 0, 64} };
+    	assertArrayEquals(mezcla, new Board(mezcla).toInts());  //Partición: mezcla de ceros y valores (no simétrica)
+    	
+    	int[][] unValor = { {0,0,0,0},
+    			{0,0,0,0},
+    			{0,0,0,0},
+    			{0,0,0,2} };
+    	assertArrayEquals(unValor, new Board(unValor).toInts()); //Valor frontera: un solo valor (2, el mínimo) en la última casilla
+    	
+    	int[][] unCero = { {0,4,2,4},
+    			{4,2,4,2},
+    			{2,4,2,4},
+    			{4,2,4,2048} };
+    	assertArrayEquals(unCero, new Board(unCero).toInts()); //Valor frontera: un solo cero en la primera casilla y 2048 en la última
+    }
 
 }
 
