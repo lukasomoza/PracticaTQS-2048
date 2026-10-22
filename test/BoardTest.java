@@ -301,7 +301,12 @@ class BoardTest {
     			{4,2,4,2},
     			{2,4,2,4},
     			{4,2,4,2048} };
-    	assertArrayEquals(unCero, new Board(unCero).toInts()); //Valor frontera: un solo cero en la primera casilla y 2048 en la última
+    	assertArrayEquals(unCero, new Board(unCero).toInts());  //Valor frontera: un solo cero en la primera casilla y 2048 en la última
+    	
+    	Board board = new Board();
+    	int[][] m = board.toInts();
+    	m[0][0] = 2;
+    	assertEquals(0,board.getBlock(0, 0).getValue() );       //Independencia: modificar la matriz devuelta no cambia el tablero.
     }
 
 }
