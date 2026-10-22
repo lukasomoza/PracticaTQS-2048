@@ -8,10 +8,10 @@ class GameTest {
 	void testConstructor() {
 		//test constructor por defecto
 		Game g = new Game();
-		assertEquals(null, g.getBoard());
+		assertNotNull(g.getBoard());
 		assertEquals(0, g.getScore());
-		assertEquals(false, g.isGameOver());
-		assertEquals(false, g.isGameWon());
+		assertFalse(g.isGameOver());
+		assertFalse(g.isGameWon());
 
 		
 	}
