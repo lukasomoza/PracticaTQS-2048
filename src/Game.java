@@ -17,10 +17,11 @@ public class Game {
 	
 	public Game()
 	{
-		board = null;
+		board = new Board();
 		score = 0;
 		gameOver = false;
 		gameWon = false;
+		random = new RandomGenerator();
 	}
 	
 	
