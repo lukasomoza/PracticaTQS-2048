@@ -83,7 +83,19 @@ public class Board {
 		}
 		return list;
 	}
-	public boolean contains(int value);       //true si hay ya una casilla con ese valor 
+	public boolean contains(int value)        //true si hay ya una casilla con ese valor 
+	{
+		assert invariant();
+		for(int i = 0; i < SIZE; i++)
+		{
+			for(int j = 0; j < SIZE; j++)
+			{
+				if(board[i][j].getValue() == value)
+					return true;
+			}
+		}
+		return false;
+	}
 	
 	public boolean canMove()    			  //true si hay alguna casilla vacía o dos vecinas iguales
 	{
