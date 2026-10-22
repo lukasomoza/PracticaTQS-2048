@@ -308,6 +308,27 @@ class BoardTest {
     	m[0][0] = 2;
     	assertEquals(0,board.getBlock(0, 0).getValue() );       //Independencia: modificar la matriz devuelta no cambia el tablero.
     }
+    
+    @Test
+    void testContains() {
+    	Board board =  new Board();
+    	
+    	assertFalse(board.contains(2));     //Partición: Buscamos un valor en un board vacio
+    	
+    	board.setBlock(1, 2, new Block(32)); //Añadimos un valor al Board
+    	assertFalse(board.contains(2));      //Partición: Buscamos un valor que no se encontrara.
+    	assertTrue(board.contains(32));      //Partición: Buscamos un valor que se encontrara.
+    	
+    	board.setBlock(1, 3, new Block(32));
+    	assertTrue(board.contains(32));       //Partición: Buscamos un valor que se encontrara aunque haya varios.
+    	
+    	board.setBlock(2, 1, new Block(2));
+    	assertTrue(board.contains(2));        //Valor frontera: Buscamos un valor que se encontrara(2)
+    	
+    	board.setBlock(2, 2, new Block(2048));
+    	assertTrue(board.contains(2048));       //Valor frontera: Buscamos un valor que se encontrara y sera el final del juego(2048)
+
+    }
 
 }
 
