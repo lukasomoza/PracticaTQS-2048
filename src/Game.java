@@ -15,7 +15,15 @@ public class Game {
 	private RandomGenerator random; //atributo que genera bloques en posicion random del tablero
 	
 	
-	public Game();
+	public Game()
+	{
+		board = null;
+		score = 0;
+		gameOver = false;
+		gameWon = false;
+	}
+	
+	
 	public Game(int score, Board board, RandomGenerator random);
 	
 	public int getScore();
