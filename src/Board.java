@@ -127,43 +127,24 @@ public class Board {
 		return matrix;
 	}
 	
-	 Block[] getLine(int i, Direction dir) {
-		Block[] block = new Block[SIZE];
-		
-		if(dir == Direction.LEFT)
-		{
-			for(int j = 0; i < SIZE -1 ; i++) {
-				block[j] = new Block();
-				block[j] = board[i][j];
-				}
-		}
-		
-		if(dir == Direction.RIGHT)
-		{
-			for(int j = SIZE; i < 0; i--) {
-				block[j] = new Block();
-				block[j] = board[i][j];
-				}
-		}
-		
-		if(dir == Direction.UP)
-		{
-			for(int j = 0; i < SIZE -1 ; i++) {
-				block[j] = new Block();
-				block[j] = board[j][i];
-				}
-		}
-		
-		if(dir == Direction.DOWN)
-		{
-			for(int j = SIZE; i < 0; i--) {
-				block[j] = new Block();
-				block[j] = board[j][i];
-				}
-		}
-		
-		return block;
-		}
+	Block[] getLine(int i, Direction dir)      //devuelve la línea i orientada para que LineMerger la mueva hacia la posición 0
+	{
+	        assert i >= 0 && i < SIZE && dir != null;   //Precondición: línea dentro del tablero y dirección no null
+	        Block[] block = new Block[SIZE];
+
+	        for(int j = 0; j < SIZE; j++)
+	        {
+	                if(dir == Direction.LEFT)
+	                        block[j] = board[i][j];                 //fila i tal cual
+	                else if(dir == Direction.RIGHT)
+	                        block[j] = board[i][SIZE - 1 - j];      //fila i al revés
+	                else if(dir == Direction.UP)
+	                        block[j] = board[j][i];                 //columna i de arriba a abajo
+	                else
+	                        block[j] = board[SIZE - 1 - j][i];      //DOWN: columna i de abajo a arriba
+	        }
+	        return block;
+	}
 	void setLine(int i, Direction dir, Block[] line);   // vuelve a colocar la línea en el tablero	
 	
 	private boolean invariant() {       //el tablero siempre existe, es SIZE*SIZE y no tiene casillas null
