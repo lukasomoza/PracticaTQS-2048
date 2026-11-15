@@ -354,6 +354,14 @@ class BoardTest {
     	}
     	return values;			
     }
+    private boolean jumpAssertGetLine(Board board, int i, Direction dir) {
+        try {
+            board.getLine(i, dir);      //probamos getLine
+            return false;               //si llega aquí, no ha saltado la precondición
+        } catch (AssertionError e) {    //si caza el error
+            return true;                //ha saltado la precondición
+        }
+    }
     
     @Test
     void testGetLine() {
@@ -385,7 +393,9 @@ class BoardTest {
     	assertArrayEquals(new int[]{16384,1024,64,4}, lineToInts(board.getLine(1, Direction.DOWN)));         //Partición: columna interior 1, DOWN
     	assertArrayEquals(new int[]{65536,4096,256,16}, lineToInts(board.getLine(3, Direction.DOWN)));       //Valor frontera: columna 3, DOWN
     	
-    	
+    	assertTrue(jumpAssertGetLine(board, -1, Direction.LEFT));   //Precondición: valor frontera i = -1
+    	assertTrue(jumpAssertGetLine(board, 4, Direction.LEFT));    //Precondición: valor frontera i = SIZE
+    	assertTrue(jumpAssertGetLine(board, 0, null));              //Precondición: dirección null
     	
     	
     }
