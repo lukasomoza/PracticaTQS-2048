@@ -127,7 +127,43 @@ public class Board {
 		return matrix;
 	}
 	
-	Block[] getLine(int i, Direction dir);
+	 Block[] getLine(int i, Direction dir) {
+		Block[] block = new Block[SIZE];
+		
+		if(dir == Direction.LEFT)
+		{
+			for(int j = 0; i < SIZE -1 ; i++) {
+				block[j] = new Block();
+				block[j] = board[i][j];
+				}
+		}
+		
+		if(dir == Direction.RIGHT)
+		{
+			for(int j = SIZE; i < 0; i--) {
+				block[j] = new Block();
+				block[j] = board[i][j];
+				}
+		}
+		
+		if(dir == Direction.UP)
+		{
+			for(int j = 0; i < SIZE -1 ; i++) {
+				block[j] = new Block();
+				block[j] = board[j][i];
+				}
+		}
+		
+		if(dir == Direction.DOWN)
+		{
+			for(int j = SIZE; i < 0; i--) {
+				block[j] = new Block();
+				block[j] = board[j][i];
+				}
+		}
+		
+		return block;
+		}
 	void setLine(int i, Direction dir, Block[] line);   // vuelve a colocar la línea en el tablero	
 	
 	private boolean invariant() {       //el tablero siempre existe, es SIZE*SIZE y no tiene casillas null
