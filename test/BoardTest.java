@@ -347,6 +347,48 @@ class BoardTest {
     	assertTrue(board.contains(8));         //Loop testing: 16 iteraciones
     	
     }
+    private int[] lineToInts(Block[] line) {
+    	int[] values = new int[line.length];
+    	for(int i = 0; i < line.length;i++) {
+    		values[i] = line[i].getValue();
+    	}
+    	return values;			
+    }
+    
+    @Test
+    void testGetLine() {
+    
+    	int[][] valores = {{2,    4,     8,     16},
+                {32,   64,    128,   256},
+                {512,  1024,  2048,  4096},
+                {8192, 16384, 32768, 65536} };
+                
+    	Board board =  new Board(valores);
+    	
+    	//LEFT: fila tal cual
+    	assertArrayEquals(new int[]{2,4,8,16}, lineToInts(board.getLine(0, Direction.LEFT)));                //Valor frontera: fila 0, LEFT
+    	assertArrayEquals(new int[]{32,64,128,256}, lineToInts(board.getLine(1, Direction.LEFT)));           //Partición: fila interior 1, LEFT
+    	assertArrayEquals(new int[]{8192,16384,32768,65536}, lineToInts(board.getLine(3, Direction.LEFT)));  //Valor frontera: fila 3, LEFT
+
+    	//RIGHT: fila al revés
+    	assertArrayEquals(new int[]{16,8,4,2}, lineToInts(board.getLine(0, Direction.RIGHT)));               //Valor frontera: fila 0, RIGHT
+    	assertArrayEquals(new int[]{256,128,64,32}, lineToInts(board.getLine(1, Direction.RIGHT)));          //Partición: fila interior 1, RIGHT
+    	assertArrayEquals(new int[]{65536,32768,16384,8192}, lineToInts(board.getLine(3, Direction.RIGHT))); //Valor frontera: fila 3, RIGHT
+
+    	//UP: columna de arriba a abajo
+    	assertArrayEquals(new int[]{2,32,512,8192}, lineToInts(board.getLine(0, Direction.UP)));             //Valor frontera: columna 0, UP
+    	assertArrayEquals(new int[]{4,64,1024,16384}, lineToInts(board.getLine(1, Direction.UP)));           //Partición: columna interior 1, UP
+    	assertArrayEquals(new int[]{16,256,4096,65536}, lineToInts(board.getLine(3, Direction.UP)));         //Valor frontera: columna 3, UP
+
+    	//DOWN: columna de abajo a arriba
+    	assertArrayEquals(new int[]{8192,512,32,2}, lineToInts(board.getLine(0, Direction.DOWN)));           //Valor frontera: columna 0, DOWN
+    	assertArrayEquals(new int[]{16384,1024,64,4}, lineToInts(board.getLine(1, Direction.DOWN)));         //Partición: columna interior 1, DOWN
+    	assertArrayEquals(new int[]{65536,4096,256,16}, lineToInts(board.getLine(3, Direction.DOWN)));       //Valor frontera: columna 3, DOWN
+    	
+    	
+    	
+    	
+    }
 
 }
 

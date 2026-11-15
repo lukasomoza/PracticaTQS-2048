@@ -127,8 +127,8 @@ public class Board {
 		return matrix;
 	}
 	
-	private Block[] getLine(int i, Direction dir);
-	private void setLine(int i, Direction dir, Block[] line);   // vuelve a colocar la línea en el tablero	
+	Block[] getLine(int i, Direction dir);
+	void setLine(int i, Direction dir, Block[] line);   // vuelve a colocar la línea en el tablero	
 	
 	private boolean invariant() {       //el tablero siempre existe, es SIZE*SIZE y no tiene casillas null
         if(board == null)               //el tablero no se ha creado
