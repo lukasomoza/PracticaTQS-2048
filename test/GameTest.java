@@ -10,7 +10,7 @@ class GameTest {
 		{
 			Game g = new Game(score,board,random);
 			return false;	
-		}catch(Exception e)
+		}catch(AssertionError e)
 		{
 			return true;
 		}

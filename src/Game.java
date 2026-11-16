@@ -43,10 +43,21 @@ public class Game {
 	public boolean isGameOver() { return this.gameOver; }
 	public Board getBoard() { return this.board; }
 	
-	public void start();                  //partida empieza desde 0 con los 2 bloques iniciales
-	public boolean move(Direction dir);   //actualiza tablero, si cambia modifica score, comprueba gameOver y gameWon
-	public void generateRandomBlock();    //genera bloque random
-	public void restart();                //tablero nuevo y vuelta a empezar
+	public void start()              //partida empieza desde 0 con los 2 bloques iniciales
+	{
+		this.score = 0;
+		this.gameOver = false;
+		this.gameWon = false;
+		for (int i = 0; i < init_blocks; i++)
+			generateRandomBlock();
+		
+		assert invariant();
+	}
+	
+	
+	//public boolean move(Direction dir);   //actualiza tablero, si cambia modifica score, comprueba gameOver y gameWon
+	public void generateRandomBlock() {}   //genera bloque random
+	//public void restart();                //tablero nuevo y vuelta a empezar
 	
 	private boolean invariant()
 	{
