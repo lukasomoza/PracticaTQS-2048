@@ -56,7 +56,7 @@ public class Board {
 		board[fila][columna] = b;
 
 	}	
-	public int getLastMovePoints();
+	public int getLastMovePoints() {return lastMovePoints;}
 
 	public boolean isFull()                 //comprueba que el tablero esté lleno
 	{
