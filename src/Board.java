@@ -8,11 +8,12 @@ public class Board {
 
 
 	private Block[][] board;                 //tablero del juego, matriz de "Blocks" 4*4 [FILAS][COLUMNAS]
-	private LineMerger merger;               //atributo que unirá las filas o columnas dependiendo el movimineto
+	private Merger merger;               //atributo que unirá las filas o columnas dependiendo el movimineto
 	private int lastMovePoints;              //tiene los puntos que se ganaron en el ultimo movimiento
 
 	public Board() {
 		lastMovePoints = 0;
+		merger = new LineMerger();
 		board = new Block[SIZE][SIZE];       // Se crea la matriz SIZExSIZE
 		for(int i = 0; i < SIZE; i++)        //recorremos el tablero
 		{
@@ -39,6 +40,7 @@ public class Board {
 	{
 		assert(Valid(otherBoardInts));         //Precondición
 		lastMovePoints = 0;
+		merger = new LineMerger();
 		board = new Block[SIZE][SIZE];
 		for(int i = 0; i < SIZE; i++)        //recorremos el tablero
 		{
@@ -49,6 +51,8 @@ public class Board {
 		} 
 		assert invariant();                   //Comprobamos que todo este bien
 	}
+	
+	public void setMerger(Merger merger) { this.merger = merger; }
 
 	public Block getBlock(int fila, int columna) {return board[fila][columna];}
 	public void setBlock(int fila, int columna, Block b) {
