@@ -1,7 +1,7 @@
- import java.util.List;
- import java.util.ArrayList;
- 
- //Tablero del juego, comprueba funcionalidad e implementa la jugabilidad
+import java.util.List;
+import java.util.ArrayList;
+
+//Tablero del juego, comprueba funcionalidad e implementa la jugabilidad
 
 public class Board {
 	public static final int SIZE = 4;        //tamaño del tablero 
@@ -10,7 +10,7 @@ public class Board {
 	private Block[][] board;                 //tablero del juego, matriz de "Blocks" 4*4 [FILAS][COLUMNAS]
 	private LineMerger merger;               //atributo que unirá las filas o columnas dependiendo el movimineto
 	private int lastMovePoints;              //tiene los puntos que se ganaron en el ultimo movimiento
-	
+
 	public Board() {
 		lastMovePoints = 0;
 		board = new Block[SIZE][SIZE];       // Se crea la matriz SIZExSIZE
@@ -18,7 +18,7 @@ public class Board {
 		{
 			for(int j = 0; j < SIZE; j++)
 			{
-			board[i][j] = new Block();	     //Para cada cassila que crea un bloque.
+				board[i][j] = new Block();	     //Para cada cassila que crea un bloque.
 			}
 		}
 		assert invariant();
@@ -34,7 +34,7 @@ public class Board {
 
 		return true;
 	}
-	
+
 	public Board(int[][] otherBoardInts)       //construye el tablero a partir de otro tablero que le pasan como parámetro
 	{
 		assert(Valid(otherBoardInts));         //Precondición
@@ -49,19 +49,19 @@ public class Board {
 		} 
 		assert invariant();                   //Comprobamos que todo este bien
 	}
-	
+
 	public Block getBlock(int fila, int columna) {return board[fila][columna];}
 	public void setBlock(int fila, int columna, Block b) {
 		assert(fila >= 0 && fila <= SIZE - 1 && columna >=0 && columna <= SIZE -1 && b != null);     //Precondición: Filas y columnas dentro del tablero y bloque que no sea null
 		board[fila][columna] = b;
-		
+
 	}	
 	public int getLastMovePoints();
-	
+
 	public boolean isFull()                 //comprueba que el tablero esté lleno
 	{
 		assert invariant();
-		
+
 		for(int i = 0; i < SIZE; i++) {
 			for(int j = 0; j < SIZE; j++) {
 				if(board[i][j].isEmpty())   //Comprueba si cada bloque esta vacio
@@ -73,7 +73,7 @@ public class Board {
 	public List<int[]> getEmptyCells()       //devuelve las casillas que estan vacias
 	{
 		ArrayList<int[]> list = new ArrayList<>();
-		
+
 		for(int i = 0;i < SIZE; i++)
 		{
 			for(int j = 0;j < SIZE; j++) {
@@ -96,7 +96,7 @@ public class Board {
 		}
 		return false;
 	}
-	
+
 	public boolean canMove()    			  //true si hay alguna casilla vacía o dos vecinas iguales
 	{
 		assert invariant();
@@ -106,18 +106,18 @@ public class Board {
 				if(board[i][j].isEmpty()||(i+1 < SIZE && board[i][j].canMergeWith(board[i+1][j]))
 						||(j+1 < SIZE && board[i][j].canMergeWith(board[i][j+1])))
 					return true;
-				
+
 			}
 		}
 		return false;
 	}
 	public boolean move(Direction dir);       //extrae, fusiona y coloca fila/columna, devuelve true si cambió para actualizar puntos
-	
+
 	public int[][] toInts()                   //devuelve tablero como ints
 	{
 		assert invariant();
 		int[][] matrix = new int[SIZE][SIZE];
-		
+
 		for(int i = 0; i < SIZE; i++) {
 			for(int j = 0; j < SIZE; j++)
 			{
@@ -126,47 +126,47 @@ public class Board {
 		}
 		return matrix;
 	}
-	
+
 	Block[] getLine(int i, Direction dir)      //devuelve la línea i orientada para que LineMerger la mueva hacia la posición 0
 	{
-	        assert i >= 0 && i < SIZE && dir != null;   //Precondición: línea dentro del tablero y dirección no null
-	        Block[] block = new Block[SIZE];
+		assert i >= 0 && i < SIZE && dir != null;   //Precondición: línea dentro del tablero y dirección no null
+		Block[] block = new Block[SIZE];
 
-	        for(int j = 0; j < SIZE; j++)
-	        {
-	                if(dir == Direction.LEFT)
-	                        block[j] = board[i][j];                 //fila i tal cual
-	                else if(dir == Direction.RIGHT)
-	                        block[j] = board[i][SIZE - 1 - j];      //fila i al revés
-	                else if(dir == Direction.UP)
-	                        block[j] = board[j][i];                 //columna i de arriba a abajo
-	                else
-	                        block[j] = board[SIZE - 1 - j][i];      //DOWN: columna i de abajo a arriba
-	        }
-	        return block;
+		for(int j = 0; j < SIZE; j++)
+		{
+			if(dir == Direction.LEFT)
+				block[j] = board[i][j];                 //fila i tal cual
+			else if(dir == Direction.RIGHT)
+				block[j] = board[i][SIZE - 1 - j];      //fila i al revés
+			else if(dir == Direction.UP)
+				block[j] = board[j][i];                 //columna i de arriba a abajo
+			else
+				block[j] = board[SIZE - 1 - j][i];      //DOWN: columna i de abajo a arriba
+		}
+		return block;
 	}
 	void setLine(int i, Direction dir, Block[] line);   // vuelve a colocar la línea en el tablero	
-	
+
 	private boolean invariant() {       //el tablero siempre existe, es SIZE*SIZE y no tiene casillas null
-        if(board == null)               //el tablero no se ha creado
-                return false;
+		if(board == null)               //el tablero no se ha creado
+			return false;
 
-        if(board.length != SIZE)        //el tablero no tiene SIZE filas
-                return false;
+		if(board.length != SIZE)        //el tablero no tiene SIZE filas
+			return false;
 
-        for(int i = 0; i < SIZE; i++)
-        {
-                if(board[i] == null || board[i].length != SIZE)   //la fila no existe o no tiene SIZE columnas
-                        return false;
+		for(int i = 0; i < SIZE; i++)
+		{
+			if(board[i] == null || board[i].length != SIZE)   //la fila no existe o no tiene SIZE columnas
+				return false;
 
-                for(int j = 0; j < SIZE; j++)
-                {
-                        if(board[i][j] == null)     //hay una casilla sin bloque
-                                return false;
-                }
-        }
+			for(int j = 0; j < SIZE; j++)
+			{
+				if(board[i][j] == null)     //hay una casilla sin bloque
+					return false;
+			}
+		}
 
-        return true;                    //se cumplen todas las condiciones
+		return true;                    //se cumplen todas las condiciones
 	}
-	
+
 }

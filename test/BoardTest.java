@@ -399,6 +399,76 @@ class BoardTest {
     	
     	
     }
+    
+    @Test
+    void testSetLine() {
+    	 //LEFT: la línea queda tal cual en la fila i
+         Board board = new Board();
+        
+        board.setLine(0, Direction.LEFT, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] left0 = { {2,4,8,16}, {0,0,0,0}, {0,0,0,0}, {0,0,0,0} };
+        assertArrayEquals(left0, board.toInts());      //Valor frontera: fila 0, LEFT
+
+        board = new Board();
+        board.setLine(1, Direction.LEFT, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] left1 = { {0,0,0,0}, {2,4,8,16}, {0,0,0,0}, {0,0,0,0} };
+        assertArrayEquals(left1, board.toInts());      //Partición: fila interior 1, LEFT
+
+        board = new Board();
+        board.setLine(3, Direction.LEFT, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] left3 = { {0,0,0,0}, {0,0,0,0}, {0,0,0,0}, {2,4,8,16} };
+        assertArrayEquals(left3, board.toInts());      //Valor frontera: fila 3, LEFT
+
+        //RIGHT: la línea queda al revés en la fila i
+        board = new Board();
+        board.setLine(0, Direction.RIGHT, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] right0 = { {16,8,4,2}, {0,0,0,0}, {0,0,0,0}, {0,0,0,0} };
+        assertArrayEquals(right0, board.toInts());     //Valor frontera: fila 0, RIGHT
+
+        board = new Board();
+        board.setLine(1, Direction.RIGHT, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] right1 = { {0,0,0,0}, {16,8,4,2}, {0,0,0,0}, {0,0,0,0} };
+        assertArrayEquals(right1, board.toInts());     //Partición: fila interior 1, RIGH
+
+        board = new Board();
+        board.setLine(3, Direction.RIGHT, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] right3 = { {0,0,0,0}, {0,0,0,0}, {0,0,0,0}, {16,8,4,2} };
+        assertArrayEquals(right3, board.toInts());     //Valor frontera: fila 3, RIGHT
+
+        //UP: la línea queda en la columna i de arriba a abajo
+        board = new Board();
+        board.setLine(0, Direction.UP, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] up0 = { {2,0,0,0}, {4,0,0,0}, {8,0,0,0}, {16,0,0,0} };
+        assertArrayEquals(up0, board.toInts());        //Valor frontera: columna 0, UP
+
+        board = new Board();
+        board.setLine(1, Direction.UP, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] up1 = { {0,2,0,0}, {0,4,0,0}, {0,8,0,0}, {0,16,0,0} };
+        assertArrayEquals(up1, board.toInts());        //Partición: columna interior 1, U
+
+        board = new Board();
+        board.setLine(3, Direction.UP, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] up3 = { {0,0,0,2}, {0,0,0,4}, {0,0,0,8}, {0,0,0,16} };
+        assertArrayEquals(up3, board.toInts());        //Valor frontera: columna 3, UP
+
+        //DOWN: la línea queda en la columna i de abajo a arriba
+        board = new Board();
+        board.setLine(0, Direction.DOWN, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] down0 = { {16,0,0,0}, {8,0,0,0}, {4,0,0,0}, {2,0,0,0} };
+        assertArrayEquals(down0, board.toInts());      //Valor frontera: columna 0, DOWN
+
+        board = new Board();
+        board.setLine(1, Direction.DOWN, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] down1 = { {0,16,0,0}, {0,8,0,0}, {0,4,0,0}, {0,2,0,0} };
+        assertArrayEquals(down1, board.toInts());      //Partición: columna interior 1, D
+
+        board = new Board();
+        board.setLine(3, Direction.DOWN, new Block[]{new Block(2), new Block(4), new Block(8), new Block(16)});
+        int[][] down3 = { {0,0,0,16}, {0,0,0,8}, {0,0,0,4}, {0,0,0,2} };
+        assertArrayEquals(down3, board.toInts());      //Valor frontera: columna 3, DOWN
+    	
+    	
+    }
 
 }
 
