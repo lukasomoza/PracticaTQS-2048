@@ -43,5 +43,26 @@ class GameTest {
 		assertTrue(jumpAssertConstructor(1, b, null));
 		assertTrue(jumpAssertConstructor(50, null, null));	
 	}
+	
+	@Test
+	void testStart() {
+		Game g = new Game();
+		g.start();
+		
+		 // Partición: después de start hay exactamente INIT_BLOCKS bloques en el tablero
+	    int ocupadas = Board.SIZE * Board.SIZE - g.getBoard().getEmptyCells().size();
+	    assertEquals(Game.init_blocks, ocupadas);
+
+	    // Los bloques iniciales solo pueden ser 2 o 4, o 0 si está vacío
+	    for (int f = 0; f < Board.SIZE; f++)
+	        for (int c = 0; c < Board.SIZE; c++) {
+	            int v = g.getBoard().getBlock(f, c).getValue();
+	            assertTrue(v == 0 || v == 2 || v == 4);
+	        }
+		
+	    assertFalse(g.isGameWon());
+		assertFalse(g.isGameOver());
+		assertEquals(0, g.getScore());
+	}
 
 }
