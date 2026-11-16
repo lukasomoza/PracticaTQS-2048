@@ -145,7 +145,20 @@ public class Board {
 		}
 		return block;
 	}
-	void setLine(int i, Direction dir, Block[] line);   // vuelve a colocar la línea en el tablero	
+	void setLine(int i, Direction dir, Block[] line)   // vuelve a colocar la línea en el tablero
+	{
+		for(int j = 0; j < SIZE; j++)
+        {
+                if(dir == Direction.LEFT)
+                        board[i][j] = line[j];                  //fila i tal cual
+                else if(dir == Direction.RIGHT)
+                        board[i][SIZE - 1 - j] = line[j];       //fila i al revés
+                else if(dir == Direction.UP)
+                        board[j][i] = line[j];                  //columna i de arriba a abajo
+                else
+                        board[SIZE - 1 - j][i] = line[j];       //DOWN: columna i de abajo a arriba
+        }
+	}
 
 	private boolean invariant() {       //el tablero siempre existe, es SIZE*SIZE y no tiene casillas null
 		if(board == null)               //el tablero no se ha creado
