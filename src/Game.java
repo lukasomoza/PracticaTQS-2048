@@ -76,8 +76,11 @@ public class Game {
 	}
 	
 	
-	//public void restart();               //tablero nuevo y vuelta a empezar
-	
+	public void restart()              //tablero nuevo y vuelta a empezar
+	{
+		 board = new Board();    // descarta el tablero anterior
+		 start();                // score = 0, gameOver/gameWon = false y genera los init_blocks bloques
+	}
 	
 	private boolean invariant()
 	{
