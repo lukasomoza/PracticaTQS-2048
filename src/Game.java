@@ -56,8 +56,27 @@ public class Game {
 	
 	
 	//public boolean move(Direction dir);   //actualiza tablero, si cambia modifica score, comprueba gameOver y gameWon
-	public void generateRandomBlock() {}   //genera bloque random
-	//public void restart();                //tablero nuevo y vuelta a empezar
+	
+	
+	public void generateRandomBlock()	   //genera bloque random
+	{
+		List<int[]> emptyIndexs = board.getEmptyCells();
+		
+		if(emptyIndexs.isEmpty())       //si la lista esta vacia porque no hay ningun index vacio retorna 
+			return;
+		
+		int indexRandom = random.nextInt(emptyIndexs.size());    //random entre 0 y indexos vacios - 1
+		int iRandom = emptyIndexs.get(indexRandom)[0];           //i del tablero - vacia
+		int jRandom = emptyIndexs.get(indexRandom)[1];           //j del tablero - vacia
+		
+		if(board.getBlock(iRandom, jRandom).isEmpty())            //si realmente esta vacia la casilla
+		{
+			board.setBlock(iRandom, jRandom, new Block(2));       //setea un nuevo bloque(2) en ese lugar
+		}
+	}
+	
+	
+	//public void restart();               //tablero nuevo y vuelta a empezar
 	
 	
 	private boolean invariant()
