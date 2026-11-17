@@ -92,19 +92,43 @@ class GameTest {
 		assertEquals(13, b1.getEmptyCells().size());
 		
 
-		int[][] lleno = {
+		int[][] full = {
 			    {2, 4, 2, 4},
 			    {4, 4, 16, 2},
 			    {2, 4, 2, 2},
 			    {8, 8, 4, 2}
 			};
-		Board b2 = new Board(lleno);
+		Board b2 = new Board(full);
 		
-		Game g2 = new Game(0,b2,new MockRandomGenerator());
+		Game g2 = new Game(0, b2, new MockRandomGenerator());
 		g2.generateRandomBlock();   //no deberia cambiar nada, el tablero esta lleno
 		
-		assertArrayEquals(lleno, b2.toInts());
+		assertArrayEquals(full, b2.toInts());
 		assertEquals(0, b2.getEmptyCells().size());
 	}
 
+	
+	@Test
+	void testRestart()
+	{
+		 // Partición: partida con puntos y tablero lleno → vuelve al estado inicial
+	    int[][] full = {
+	        {2, 4, 2, 4},
+	        {4, 2, 4, 2},
+	        {2, 4, 2, 4},
+	        {4, 2, 4, 2}
+	    };
+	    Board old = new Board(full);
+	    Game g = new Game(50, old, new MockRandomGenerator(0, 0));   // start() hara 2 llamadas
+
+	    g.restart();
+
+	    assertEquals(0, g.getScore());                              // score reiniciado
+	    assertNotSame(old, g.getBoard());                           // tablero nuevo
+	    assertEquals(14, g.getBoard().getEmptyCells().size());      // solo los 2 bloques iniciales
+	    assertEquals(2, g.getBoard().getBlock(0, 0).getValue());   // 1er bloque → 1a vacía
+	    assertEquals(2, g.getBoard().getBlock(0, 1).getValue());   // 2o bloque → 1a vacía restante
+	    assertFalse(g.isGameOver());
+	    assertFalse(g.isGameWon());
+	}
 }
