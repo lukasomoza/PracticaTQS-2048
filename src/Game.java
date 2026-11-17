@@ -65,14 +65,14 @@ public class Game {
 		if(emptyIndexs.isEmpty())       //si la lista esta vacia porque no hay ningun index vacio retorna 
 			return;
 		
-		int indexRandom = random.nextInt(emptyIndexs.size());    //random entre 0 y indexos vacios - 1
-		int iRandom = emptyIndexs.get(indexRandom)[0];           //i del tablero - vacia
-		int jRandom = emptyIndexs.get(indexRandom)[1];           //j del tablero - vacia
-		
-		if(board.getBlock(iRandom, jRandom).isEmpty())            //si realmente esta vacia la casilla
-		{
-			board.setBlock(iRandom, jRandom, new Block(2));       //setea un nuevo bloque(2) en ese lugar
-		}
+		int indexRandom = random.nextInt(emptyIndexs.size());   // índice entre 0 y nº de casillas vacías - 1
+	    int iRandom = emptyIndexs.get(indexRandom)[0];           // fila de la casilla vacía elegida
+	    int jRandom = emptyIndexs.get(indexRandom)[1];           // columna de la casilla vacía elegida
+
+	    assert board.getBlock(iRandom, jRandom).isEmpty();       // la casilla elegida tiene que estar vacía
+	    board.setBlock(iRandom, jRandom, new Block(2));
+
+	    assert invariant();
 	}
 	
 	
