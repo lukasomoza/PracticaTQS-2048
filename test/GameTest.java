@@ -1,18 +1,9 @@
-import static org.junit.Assert.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class GameTest {
-
-	private RandomGenerator random;
-	
-	@BeforeEach
-	void setUp()
-	{
-		random = new MockRandomGenerator();
-	}
 	
 	private boolean jumpAssertConstructor(int score, Board board, RandomGenerator random)
 	{
@@ -67,7 +58,7 @@ class GameTest {
 	    for (int f = 0; f < Board.SIZE; f++)
 	        for (int c = 0; c < Board.SIZE; c++) {
 	            int v = g.getBoard().getBlock(f, c).getValue();
-	            assertTrue(v == 0 || v == 2 || v == 4);
+	            assertTrue(v == 0 || v == 2);
 	        }
 		
 	    assertFalse(g.isGameWon());
@@ -84,32 +75,36 @@ class GameTest {
 		    {0, 0, 0, 0}
 		});
 		
-		Game g1 = new Game(0,b1,random);
+		Game g1 = new Game(0,b1,new MockRandomGenerator(0,14,1));
 		
 		g1.generateRandomBlock();    //valor frontera inferior, nuevo bloque en la primer casilla
-		assertEquals(2, b1.getBlock(0, 0));  
+		assertEquals(2, b1.getBlock(0, 0).getValue());
+		assertEquals(15, b1.getEmptyCells().size());
 		
 		
 		g1.generateRandomBlock();    //valor frontera superior, nuevo bloque en la ultima casilla
-		assertEquals(2,b1.getBlock(3, 3));     
+		assertEquals(2,b1.getBlock(3, 3).getValue());   
+		assertEquals(14, b1.getEmptyCells().size());
 		
 		
-		g1.generateRandomBlock();    //particion, nuevo bloque en la segunda casilla, se salta el primero que está vacio
-		assertEquals(2, b1.getBlock(0, 1));   
+		g1.generateRandomBlock();    //particion, nuevo bloque en la segunda casilla, se salta el primero que tiene un bloque
+		assertEquals(2, b1.getBlock(0, 1).getValue());  
+		assertEquals(13, b1.getEmptyCells().size());
 		
+
+		int[][] lleno = {
+			    {2, 4, 2, 4},
+			    {4, 4, 16, 2},
+			    {2, 4, 2, 2},
+			    {8, 8, 4, 2}
+			};
+		Board b2 = new Board(lleno);
 		
-		
-		Board b2 = new Board(new int[][] {
-		    {2, 4, 2, 4},    
-		    {4, 4, 16, 2},
-		    {2, 4, 2, 2},
-		    {8, 8, 4, 2}
-		});
-		
-		Game g2 = new Game(0,b2,random);
+		Game g2 = new Game(0,b2,new MockRandomGenerator());
 		g2.generateRandomBlock();   //no deberia cambiar nada, el tablero esta lleno
 		
-		assertEquals(g2.getBoard(), b2.toInts());
+		assertArrayEquals(lleno, b2.toInts());
+		assertEquals(0, b2.getEmptyCells().size());
 	}
 
 }
