@@ -48,15 +48,25 @@ public class Game {
 		this.score = 0;
 		this.gameOver = false;
 		this.gameWon = false;
-		for (int i = 0; i < init_blocks; i++)
+		for (int i = 0; i < init_blocks; i++)    //genera los 2 bloques iniciales en posiciones random
 			generateRandomBlock();
 		
 		assert invariant();
 	}
 	
 	
-	//public boolean move(Direction dir);   //actualiza tablero, si cambia modifica score, comprueba gameOver y gameWon
-	
+	public boolean move(Direction dir)   //actualiza tablero, si cambia modifica score, comprueba gameOver y gameWon
+	{
+		if (gameOver) return false;                          //si el juego acabó ya no se puede mover
+		boolean changed = board.move(dir);
+		if (changed) {                                       // solo si cambió el estado del tablero se podrá actualizar el score y generar un nuevo bloque
+		    score += board.getLastMovePoints();              // actualiza score
+		    generateRandomBlock();                           // genera nou bloque 
+		    if (board.contains(WIN_VALUE)) gameWon = true;   // comprueba condicion de victoria (llegar a 2048)
+		    if (!board.canMove()) gameOver = true;           // si ya no se puede mover en el tablero game over
+		}
+		return changed;
+	}
 	
 	public void generateRandomBlock()	   //genera bloque random
 	{
