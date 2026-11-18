@@ -131,4 +131,42 @@ class GameTest {
 	    assertFalse(g.isGameOver());
 	    assertFalse(g.isGameWon());
 	}
+	
+	
+	@Test
+	void testMove() {
+		//Tablero sin cambios, devuelve false y no hay mas puntos que antes
+		int[][] noChanges = {
+			    {2, 4, 2, 4},
+			    {4, 2, 16, 2},
+			    {2, 4, 2, 4},
+			    {4, 8, 4, 2}
+			};
+		Board b1 = new Board(noChanges);       
+		
+		Game g1 = new Game(24, b1, new MockRandomGenerator());
+		
+		assertFalse(g1.move(Direction.LEFT));
+		assertEquals(24,g1.getScore());
+		
+		
+		//Tablero con cambios y se puede mover, comprobamos nuevo puntaje
+		int[][] changes = {
+			    {2, 2, 2, 4},
+			    {2, 4, 16, 4},
+			    {16, 32, 2, 4},
+			    {4, 8, 4, 2}
+			};
+		Board b2 = new Board(changes);       
+		
+		Game g2 = new Game(24, b2, new MockRandomGenerator(0));
+		
+		assertTrue(g2.move(Direction.LEFT));
+		assertEquals(28, g2.getScore());
+		
+		
+		//Tablero lleno de nuevo después del anterior movimiento, devuelve false
+		assertTrue(g2.isGameOver());     
+		assertFalse(g2.move(Direction.LEFT));    //no puede seguir moviendo, game over
+	}
 }
