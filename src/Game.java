@@ -57,6 +57,8 @@ public class Game {
 	
 	public boolean move(Direction dir)   //actualiza tablero, si cambia modifica score, comprueba gameOver y gameWon
 	{
+		assert dir != null;                                  //dir no puede ser null
+		
 		if (gameOver) return false;                          //si el juego acabó ya no se puede mover
 		boolean changed = board.move(dir);
 		if (changed) {                                       // solo si cambió el estado del tablero se podrá actualizar el score y generar un nuevo bloque
