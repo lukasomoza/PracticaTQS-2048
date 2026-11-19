@@ -115,7 +115,26 @@ public class Board {
 		}
 		return false;
 	}
-	public boolean move(Direction dir);       //extrae, fusiona y coloca fila/columna, devuelve true si cambió para actualizar puntos
+	public boolean move(Direction dir)       //extrae, fusiona y coloca fila/columna, devuelve true si cambió para actualizar puntos
+	{
+		Block[][] boardPost = board;
+		lastMovePoints = 0;
+		
+		for(int i = 0; i < SIZE; i++)
+		{
+			Block[] linia = getLine(i,dir);
+			Block[] liniaRes = merger.mergeLine(linia);
+			setLine(i,dir,liniaRes);
+			lastMovePoints =+ liniaRes.points();
+		}
+		
+		if(boardPost == board)
+		{
+			assert (invariant() && lastMovePoints <= 0)
+			return false;
+		}
+		return true;
+	}
 
 	public int[][] toInts()                   //devuelve tablero como ints
 	{
