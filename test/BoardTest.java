@@ -469,6 +469,173 @@ class BoardTest {
     	
     	
     }
+    
+    @Test
+    void testMove() {
+    	Board board;
+
+        //Partición 1: tablero vacío → no se mueve
+        int[][] vacio = { {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        board = new Board(vacio);
+        assertFalse(board.move(Direction.LEFT));
+        assertArrayEquals(vacio, board.toInts());
+        assertEquals(0, board.getLastMovePoints());
+
+        //Partición 2: ya colocado y sin fusiones → no se mueve
+        int[][] colocado = { {2,4,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        board = new Board(colocado);
+        assertFalse(board.move(Direction.LEFT));
+        assertArrayEquals(colocado, board.toInts());
+        assertEquals(0, board.getLastMovePoints());
+
+        //Partición 3: solo desplaza → se mueve sin sumar puntos
+        int[][] desplaza = { {0,0,2,4},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        int[][] desplazaEsperado = { {2,4,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        board = new Board(desplaza);
+        assertTrue(board.move(Direction.LEFT));
+        assertArrayEquals(desplazaEsperado, board.toInts());
+        assertEquals(0, board.getLastMovePoints());
+
+        //Partición 4: fusiona → se mueve y suma puntos
+        int[][] fusion = { {2,2,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        int[][] fusionEsperado = { {4,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        board = new Board(fusion);
+        assertTrue(board.move(Direction.LEFT));
+        assertArrayEquals(fusionEsperado, board.toInts());
+        assertEquals(4, board.getLastMovePoints());
+
+        //Partición 5: lleno sin movimientos posibles → no se mueve
+        int[][] lleno = { {2,4,2,4},
+                        {4,2,4,2},
+                        {2,4,2,4},
+                        {4,2,4,2} };
+        board = new Board(lleno);
+        assertFalse(board.move(Direction.LEFT));
+        assertArrayEquals(lleno, board.toInts());
+        assertEquals(0, board.getLastMovePoints());
+
+        //Valor frontera: bloque ya en el borde → no se mueve
+        int[][] borde = { {2,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        board = new Board(borde);
+        assertFalse(board.move(Direction.LEFT));
+        assertArrayEquals(borde, board.toInts());
+        assertEquals(0, board.getLastMovePoints());
+
+        //Valor frontera: bloque a una casilla del borde → se mueve
+        int[][] unaCasilla = { {0,2,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        board = new Board(unaCasilla);
+        assertTrue(board.move(Direction.LEFT));
+        assertArrayEquals(borde, board.toInts());
+        assertEquals(0, board.getLastMovePoints());
+
+        //Valor frontera: fusión máxima 1024 + 1024 = 2048
+        int[][] maximo = { {1024,1024,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        int[][] maximoEsperado = { {2048,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        board = new Board(maximo);
+        assertTrue(board.move(Direction.LEFT));
+        assertArrayEquals(maximoEsperado, board.toInts());
+        assertEquals(2048, board.getLastMovePoints());
+
+        //Valor frontera: tres iguales → solo se fusiona la primera pareja
+        int[][] tres = { {2,2,2,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        int[][] tresEsperado = { {4,2,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        board = new Board(tres);
+        assertTrue(board.move(Direction.LEFT));
+        assertArrayEquals(tresEsperado, board.toInts());
+        assertEquals(4, board.getLastMovePoints());
+
+        //Partición dirección RIGHT: fusiona hacia la derecha
+        int[][] right = { {0,0,2,2},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        int[][] rightEsperado = { {0,0,0,4},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        board = new Board(right);
+        assertTrue(board.move(Direction.RIGHT));
+        assertArrayEquals(rightEsperado, board.toInts());
+        assertEquals(4, board.getLastMovePoints());
+
+        //Partición dirección UP: fusiona hacia arriba
+        int[][] up = { {0,0,0,0},
+                        {0,0,0,0},
+                        {2,0,0,0},
+                        {2,0,0,0} };
+        int[][] upEsperado = { {4,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        board = new Board(up);
+        assertTrue(board.move(Direction.UP));
+        assertArrayEquals(upEsperado, board.toInts());
+        assertEquals(4, board.getLastMovePoints());
+
+        //Partición dirección DOWN: fusiona hacia abajo
+        int[][] down = { {2,0,0,0},
+                        {2,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0} };
+        int[][] downEsperado = { {0,0,0,0},
+                        {0,0,0,0},
+                        {0,0,0,0},
+                        {4,0,0,0} };
+        board = new Board(down);
+        assertTrue(board.move(Direction.DOWN));
+        assertArrayEquals(downEsperado, board.toInts());
+        assertEquals(4, board.getLastMovePoints());
+
+        //Varias líneas a la vez: los puntos de todas las filas se suman
+        int[][] varias = { {2,2,0,0},
+                        {4,4,0,0},
+                        {0,0,0,0},
+                        {8,8,0,0} };
+        int[][] variasEsperado = { {4,0,0,0},
+                        {8,0,0,0},
+                        {0,0,0,0},
+                        {16,0,0,0} };
+        board = new Board(varias);
+        assertTrue(board.move(Direction.LEFT));
+        assertArrayEquals(variasEsperado, board.toInts());
+        assertEquals(28, board.getLastMovePoints());     //4 + 8 + 16
+}
 
 }
 
