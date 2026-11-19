@@ -11,10 +11,10 @@ public class Block {
 	
 	public Block(int value)
 	{
-		assert invariant();
+		assert value == 0 || isPowerOfTwo(value);    //precondicion
 		this.value = value; 	
-		assert invariant();
-	}
+		assert invariant();     //comprobamos invariant
+	}  
 	
 	public int getValue() { return this.value; }
 	

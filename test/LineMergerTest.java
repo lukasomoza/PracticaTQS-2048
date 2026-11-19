@@ -69,41 +69,70 @@ class LineMergerTest {
 		MergeResult r = merger.mergeLine(line(0,0,0,0));    //Caso limite, no mergea, no cambia, solo 0s
 		assertEquals(0,r.points());
 		assertFalse(r.changed());
+		assertArrayEquals(line(0,0,0,0), r.line());
 		
 		
 		MergeResult r2 = merger.mergeLine(line(0,0,0,2));   //Particion, no mergea pero si que cambia, el 2 a la izquierda
 		assertEquals(0,r2.points());
 		assertTrue(r2.changed());
+		assertArrayEquals(line(2,0,0,0), r2.line());
 
 		
 		MergeResult r3 = merger.mergeLine(line(0,4,0,2));   //Particion, no mergea pero si que cambia, el 4 y 2 a la izquierda
 		assertEquals(0,r3.points());
 		assertTrue(r3.changed());
+		assertArrayEquals(line(4,2,0,0), r3.line());
+
 
 		
 		MergeResult r4 = merger.mergeLine(line(2,4,2,8));   //Caso limite, no se puede mover, ni mergea ni cambia
 		assertEquals(0,r4.points());
 		assertFalse(r4.changed());
+		assertArrayEquals(line(2,4,2,8), r4.line());
+
 		
 		//Casos 2 - Se puede mergear
-		MergeResult r5 = merger.mergeLine(line(0,2,0,2));    //Particion, se mergean los 2s y se dejan a la punta izquierda
+		MergeResult r5 = merger.mergeLine(line(0,2,0,2));    //Particion, se mergean los 2s y se dejan a la punta izquierda mas tres 0s al final
 		assertEquals(4,r5.points());
 		assertTrue(r5.changed());
+		assertArrayEquals(line(4,0,0,0), r5.line());
+
 		
 		
-		MergeResult r6 = merger.mergeLine(line(0,4,4,2));   //Particion, se mergean los 4s del medio y se crea un nuevo bloque de valor 8 a la izquierda del todo y a su lado se desplazo el valor 2
+		MergeResult r6 = merger.mergeLine(line(0,4,4,2));   //Particion, se mergean los 4s del medio y se crea un nuevo bloque de valor 8 a la izquierda del todo y a su lado se desplazo el valor 2, se crean tambien dos 0s al final
 		assertEquals(8,r6.points());
 		assertTrue(r6.changed());
+		assertArrayEquals(line(8,2,0,0), r6.line());
 
-		
-		MergeResult r7 = merger.mergeLine(line(2,0,0,2));   //Particion, se mergean los 2s de las puntas y se crea un nuevo bloque de valor 4 a la izquierda del todo
+
+		MergeResult r7 = merger.mergeLine(line(2,0,0,2));   //Particion, se mergean los 2s de las puntas y se crea un nuevo bloque de valor 4 a la izquierda del todo + tres 0s al final de la linea
 		assertEquals(4,r7.points());
 		assertTrue(r7.changed());
+		assertArrayEquals(line(4,0,0,0), r7.line());
 
-		
+
 		MergeResult r8 = merger.mergeLine(line(2,4,2,2));   //Caso limite, se mergean los 2s, puntuacio = 4 y se crea un nuevo 0 al final
 		assertEquals(4,r8.points());
 		assertTrue(r8.changed());
+		assertArrayEquals(line(2,4,4,0), r8.line());
+		
+		
+		MergeResult r9 = merger.mergeLine(line(2,2,2,2));    // Caso límite: doble fusión
+		assertEquals(8, r9.points());
+		assertTrue(r9.changed());
+		assertArrayEquals(line(4,4,0,0), r9.line());
+
+		
+		MergeResult r10 = merger.mergeLine(line(2,2,2,0));   // Caso límite: número impar, se fusiona la pareja de la izquierda
+		assertEquals(4, r10.points());
+		assertTrue(r10.changed());
+		assertArrayEquals(line(4,2,0,0), r10.line());
+
+		
+		MergeResult r11 = merger.mergeLine(line(4,4,8,0));   // Caso límite: no se fusiona en cadena (el 8 nuevo con el 8 existente)
+		assertEquals(8, r11.points());
+		assertTrue(r11.changed());
+		assertArrayEquals(line(8,8,0,0), r11.line());
 	}
 
 }

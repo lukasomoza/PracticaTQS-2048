@@ -4,6 +4,18 @@ import org.junit.jupiter.api.Test;
 
 class BlockTest {
 
+	private boolean jumpAssertConstructor(int value) {
+		try
+		{
+			Block b = new Block(value);
+			return false;
+		}
+		catch(AssertionError e)
+		{
+			return true;
+		}
+	}
+	
 	@Test
 	void testBlock() {
 		//Constructor por defecto
@@ -18,7 +30,15 @@ class BlockTest {
 		Block b3 = new Block(0);
 		assertEquals(b3.getValue(), 0);
 		
-		//No hay que testear mas casos, el invariant los cubre
+		assertFalse(jumpAssertConstructor(2048));   //Valor frontera, value objetivo del juego
+		
+		
+		//Casos invalidos
+		assertTrue(jumpAssertConstructor(-1));   //Valor frontera, value justo por debajo del 0 y negativo
+		assertTrue(jumpAssertConstructor(1));    //Valor frontera, value justo por encima de 0
+		assertTrue(jumpAssertConstructor(6));    //Valor intermedio, par pero invalido(no es potencia de 2)
+		assertTrue(jumpAssertConstructor(2047));   //Valor frontera, value justo abajo del objetivo
+		assertFalse(jumpAssertConstructor(2048));    //Valor frontera, value justo arriba del objetivo
 	}
 	
 	@Test 
