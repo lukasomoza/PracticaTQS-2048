@@ -115,25 +115,45 @@ public class Board {
 		}
 		return false;
 	}
+	
+	private boolean sameBoard(int[][] antes)          //comprueba si el tablero actual es igual que la foto de antes
+	{
+	        int[][] ahora = toInts();
+	        for(int i = 0; i < SIZE; i++)
+	        {
+	                for(int j = 0; j < SIZE; j++)
+	                {
+	                        if(antes[i][j] != ahora[i][j])
+	                                return false;
+	                }
+	        }
+	        return true;
+	}
+	
 	public boolean move(Direction dir)       //extrae, fusiona y coloca fila/columna, devuelve true si cambió para actualizar puntos
 	{
-		Block[][] boardPost = board;
-		lastMovePoints = 0;
-		
-		for(int i = 0; i < SIZE; i++)
-		{
-			Block[] linia = getLine(i,dir);
-			Block[] liniaRes = merger.mergeLine(linia);
-			setLine(i,dir,liniaRes);
-			lastMovePoints =+ liniaRes.points();
-		}
-		
-		if(boardPost == board)
-		{
-			assert (invariant() && lastMovePoints <= 0)
-			return false;
-		}
-		return true;
+	        int[][] boardPost = toInts();                       //foto del tablero antes de mover (copia, no referencia)
+	        lastMovePoints = 0;
+	        boolean changed = false;
+
+	        for(int i = 0; i < SIZE; i++)
+	        {
+	                Block[] linia = getLine(i,dir);
+	                MergeResult liniaRes = merger.mergeLine(linia);     //mergeLine devuelve un MergeResult
+	                setLine(i,dir,liniaRes.line());                     //colocamos la línea resultante
+	                lastMovePoints += liniaRes.points();                //+= para sumar los puntos de todas las líneas
+	                if(liniaRes.changed())
+	                        changed = true;
+	        }
+
+	        assert (invariant() && lastMovePoints >= 0);            //Postcondición: tablero válido y puntos no negativos
+
+	        if(!changed)
+	        {
+	        	assert (sameBoard(boardPost) && lastMovePoints == 0);     //Postcondición: si no cambia, tablero igual y 0 puntos
+	                return false;
+	        }
+	        return true;
 	}
 
 	public int[][] toInts()                   //devuelve tablero como ints
