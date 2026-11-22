@@ -1,5 +1,4 @@
 import java.util.List;
-import java.util.ArrayList;
  
 //Representa la logica del juego, cuando se gana o pierde, donde se inicializan los bloques
 //como se reinicia, se mueve o se comienza
@@ -10,7 +9,7 @@ public class Game {
 	
 	private Board board;            //tablero de la partida
 	private int score;              //atributo que marca el score actual de la partida, lo va actualizando
-	private boolean gameOver;       //atributo que avisa si se perdió la partida4
+	private boolean gameOver;       //atributo que avisa si se perdió la partida
 	private boolean gameWon;        //atributo que avisa si se llego al WIN_VALUE
 	private RandomGenerator random; //atributo que genera bloques en posicion random del tablero
 	
@@ -67,6 +66,7 @@ public class Game {
 		    if (board.contains(WIN_VALUE)) gameWon = true;   // comprueba condicion de victoria (llegar a 2048)
 		    if (!board.canMove()) gameOver = true;           // si ya no se puede mover en el tablero game over
 		}
+		assert invariant();
 		return changed;
 	}
 	
