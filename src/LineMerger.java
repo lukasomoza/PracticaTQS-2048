@@ -5,7 +5,7 @@ import java.util.List;
 //Desplaza y fusiona una linea de bloques del tablero hacia el lado izquierdo(posicion 0)
 //Recibe linea y solo se encarga de mergearla, le da igual la "Direction"
 
-public class LineMerger {
+public class LineMerger implements Merger {
     public MergeResult mergeLine(Block[] line)      //Mergea linea y devuelve linea nueva, si ha cambiado y puntos 
     {
 
