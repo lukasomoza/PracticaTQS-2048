@@ -35,6 +35,25 @@ public class SwingGameView extends JFrame implements GameView {
                 setResizable(false);         //tamaño fijo para que el tablero no se deforme
         }
 
+        
+        public void setController(GameController controller)     //conecta el teclado de la ventana con el controlador
+        {
+                addKeyListener(new java.awt.event.KeyAdapter() {
+                        @Override
+                        public void keyPressed(java.awt.event.KeyEvent e) {
+                                char key = e.getKeyChar();
+                                switch (e.getKeyCode()) {                     //las flechas no tienen carácter: las pasamos a w/a/s/d
+                                        case java.awt.event.KeyEvent.VK_UP:    key = 'w'; break;
+                                        case java.awt.event.KeyEvent.VK_LEFT:  key = 'a'; break;
+                                        case java.awt.event.KeyEvent.VK_DOWN:  key = 's'; break;
+                                        case java.awt.event.KeyEvent.VK_RIGHT: key = 'd'; break;
+                                }
+                                controller.handleKey(key);
+                        }
+                });
+        }
+
+        
         @Override
         public void render(int[][] board, int score) {
                 scoreLabel.setText("Score: " + score);
