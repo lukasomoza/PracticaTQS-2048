@@ -10,7 +10,11 @@ public class GameController {
             this.view = view;
     }
 
-    public void start();                  //empieza la partida y la muestra
+    public void start()                      //empieza la partida y la muestra
+    {
+            game.start();
+            view.render(game.getBoard().toInts(), game.getScore());
+    }
     
     
     public void handleKey(char key)      //procesa una tecla del jugador
