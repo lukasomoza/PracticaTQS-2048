@@ -21,4 +21,56 @@ class GameControllerTest {
                 
                 
         }
+        
+        @Test
+        void testHandleKey() {
+                MockGameView view;
+                Game game;
+                GameController controller;
+
+                //Partición: tecla de dirección → mueve, sale bloque nuevo y pinta
+                int[][] inicio = { {0,0,0,2},
+                                {0,0,0,0},
+                                {0,0,0,0},
+                                {0,0,0,0} };
+                view = new MockGameView();
+                game = new Game(0, new Board(inicio), new MockRandomGenerator(0));   //el bloque nuevo irá a la primera casilla vacía
+                controller = new GameController(game, view);
+                controller.handleKey('a');
+                int[][] esperado = { {2,2,0,0},           //el 2 se mueve a la izquierda y sale un 2 nuevo en (0,1)
+                                {0,0,0,0},
+                                {0,0,0,0},
+                                {0,0,0,0} };
+                assertEquals(1, view.getRenderCalls());                  //ha pintado una vez
+                assertArrayEquals(esperado, view.getLastBoard());        //ha pintado el tablero después de mover
+
+                //Partición: tecla no válida → no hace nada
+                view = new MockGameView();
+                game = new Game(0, new Board(inicio), new MockRandomGenerator(0));
+                controller = new GameController(game, view);
+                controller.handleKey('x');
+                assertEquals(0, view.getRenderCalls());                  //no ha pintado
+                assertArrayEquals(inicio, game.getBoard().toInts());     //el tablero no ha cambiado
+
+                //Partición: tecla R → reinicia la partida (score 0) y pinta
+                view = new MockGameView();
+                game = new Game(50, new Board(inicio), new MockRandomGenerator(0, 0));   //restart genera 2 bloques
+                controller = new GameController(game, view);
+                controller.handleKey('r');
+                assertEquals(0, game.getScore());                        //el score vuelve a 0
+                assertEquals(1, view.getRenderCalls());
+                assertEquals(0, view.getLastScore());                    //ha pintado el score reiniciado
+
+                //Partición: movimiento que llega a 2048 → muestra la victoria
+                int[][] casiGana = { {1024,1024,0,0},
+                                {0,0,0,0},
+                                {0,0,0,0},
+                                {0,0,0,0} };
+                view = new MockGameView();
+                game = new Game(0, new Board(casiGana), new MockRandomGenerator(0));
+                controller = new GameController(game, view);
+                controller.handleKey('a');
+                assertTrue(view.isWinShown());                           //ha mostrado "has ganado"
+                assertFalse(view.isGameOverShown());
+        }
 }
