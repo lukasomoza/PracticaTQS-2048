@@ -140,6 +140,26 @@ class GameTest {
 	    assertEquals(2, g.getBoard().getBlock(0, 1).getValue());   // 2o bloque → 1a vacía restante
 	    assertFalse(g.isGameOver());
 	    assertFalse(g.isGameWon());
+	    
+	    
+	    
+	    // Después de un game over, restart vuelve a dejar gameOver y gameWon a false
+        int[][] almostFull = {
+                    {2, 2, 2, 4},
+                    {2, 4, 16, 8},
+                    {16, 32, 2, 4},
+                    {4, 8, 4, 2}
+                };
+        
+        Game g2 = new Game(24, new Board(almostFull), new MockRandomGenerator(0, 0, 0));  // 1 para move + 2 para start
+        g2.move(Direction.LEFT);
+        assertTrue(g2.isGameOver());        // comprobamos que de verdad está en game over
+
+        g2.restart();
+        assertFalse(g2.isGameOver());
+        assertFalse(g2.isGameWon());
+        assertEquals(0, g2.getScore());
+        assertEquals(14, g2.getBoard().getEmptyCells().size());
 	}
 
 
