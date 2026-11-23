@@ -73,4 +73,19 @@ class GameControllerTest {
                 assertTrue(view.isWinShown());                           //ha mostrado "has ganado"
                 assertFalse(view.isGameOverShown());
         }
+        
+        @Test
+        void testStart() {
+                MockGameView view = new MockGameView();
+                Game game = new Game(0, new Board(), new MockRandomGenerator(0, 0));   //start genera 2 bloques: (0,0) y (0,1)
+                GameController controller = new GameController(game, view);
+                controller.start();
+                int[][] esperado = { {2,2,0,0},
+                                {0,0,0,0},
+                                {0,0,0,0},
+                                {0,0,0,0} };
+                assertEquals(1, view.getRenderCalls());                  //ha pintado una vez
+                assertArrayEquals(esperado, view.getLastBoard());        //con los 2 bloques iniciales
+                assertEquals(0, view.getLastScore());                    //y score 0
+        }
 }
