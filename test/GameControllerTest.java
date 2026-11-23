@@ -72,6 +72,39 @@ class GameControllerTest {
                 controller.handleKey('a');
                 assertTrue(view.isWinShown());                           //ha mostrado "has ganado"
                 assertFalse(view.isGameOverShown());
+                
+              //v2 - Partición: movimiento que deja el tablero sin movimientos → muestra game over
+                int[][] casiPierde = { {2,    4,    8,   16},
+                                {32,   64,   128, 256},
+                                {512,  1024, 2,   4},
+                                {8,    16,   32,  0} };       //con RIGHT, la última fila se mueve y el bloque nuevo va a (3,0)
+                view = new MockGameView();
+                game = new Game(0, new Board(casiPierde), new MockRandomGenerator(0));
+                controller = new GameController(game, view);
+                controller.handleKey('d');
+                assertTrue(view.isGameOverShown());                      //ha mostrado "game over"
+                assertFalse(view.isWinShown());
+
+                //v2 - Valor frontera: R mayúscula también reinicia
+                view = new MockGameView();
+                game = new Game(50, new Board(inicio), new MockRandomGenerator(0, 0));
+                controller = new GameController(game, view);
+                controller.handleKey('R');
+                assertEquals(0, game.getScore());
+                assertEquals(1, view.getRenderCalls());
+
+                //v2 - Partición: dirección válida pero el tablero no cambia → pinta igual, sin victoria ni game over
+                int[][] colocado = { {2,0,0,0},
+                                {0,0,0,0},
+                                {0,0,0,0},
+                                {0,0,0,0} };
+                view = new MockGameView();
+                game = new Game(0, new Board(colocado), new MockRandomGenerator(0));
+                controller = new GameController(game, view);
+                controller.handleKey('a');
+                assertArrayEquals(colocado, view.getLastBoard());        //no ha salido ningún bloque nuevo
+                assertFalse(view.isWinShown());
+                assertFalse(view.isGameOverShown());
         }
         
         @Test
