@@ -16,6 +16,8 @@ public class SwingGameView extends JFrame implements GameView {
                 scoreLabel = new JLabel("Score: 0", SwingConstants.CENTER);
                 scoreLabel.setFont(new Font("Arial", Font.BOLD, 24));
                 add(scoreLabel, BorderLayout.NORTH);              //score arriba
+                JLabel help = new JLabel("Flechas / WASD para mover   ·   R para reiniciar", SwingConstants.CENTER);
+                add(help, BorderLayout.SOUTH);                    //ayuda abajo
 
                 JPanel grid = new JPanel(new GridLayout(Board.SIZE, Board.SIZE, 5, 5));   //4x4 con 5px de separación
                 for (int i = 0; i < Board.SIZE; i++)
@@ -29,6 +31,8 @@ public class SwingGameView extends JFrame implements GameView {
 
                 setSize(400, 450);
                 setLocationRelativeTo(null);                      //centra la ventana en la pantalla
+                setFocusable(true);          //la ventana puede recibir las pulsaciones del teclado
+                setResizable(false);         //tamaño fijo para que el tablero no se deforme
         }
 
         @Override
@@ -60,8 +64,12 @@ public class SwingGameView extends JFrame implements GameView {
         } 
 
         @Override
-        public void showWin() { }                            
+        public void showWin() {
+                JOptionPane.showMessageDialog(this, "¡Has llegado a 2048!", "Victoria", JOptionPane.INFORMATION_MESSAGE);
+        }
 
         @Override
-        public void showGameOver() { }         
+        public void showGameOver() {
+                JOptionPane.showMessageDialog(this, "No quedan movimientos. Pulsa R para reiniciar.", "Game Over", JOptionPane.WARNING_MESSAGE);
+        }       
 }
