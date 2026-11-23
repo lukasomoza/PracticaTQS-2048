@@ -11,7 +11,31 @@ public class GameController {
     }
 
     public void start();                  //empieza la partida y la muestra
-    public void handleKey(char key);      //procesa una tecla del jugador
+    
+    
+    public void handleKey(char key)      //procesa una tecla del jugador
+    {
+    	if(key == 'r' || key == 'R')         //R: reiniciar la partida
+        {
+                game.restart();
+                view.render(game.getBoard().toInts(), game.getScore());
+                return;
+        }
+
+        Direction dir = toDirection(key);
+        if(dir == null)                      //tecla no válida: no hacemos nada
+                return;
+
+        game.move(dir);
+        view.render(game.getBoard().toInts(), game.getScore());   //pintamos el estado después de mover
+
+        if(game.isGameWon())
+                view.showWin();                  //se ha llegado a 2048
+        else if(game.isGameOver())
+                view.showGameOver();             //no quedan movimientos
+    }
+    
+    
     Direction toDirection(char key)      //convierte w/a/s/d en una dirección, null si no es válida
     {
     	char k = Character.toLowerCase(key);    //así también aceptamos mayúsculas
