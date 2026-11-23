@@ -13,5 +13,19 @@ public class GameController {
 
     public void start();                  //empieza la partida y la muestra
     public void handleKey(char key);      //procesa una tecla del jugador
-    Direction toDirection(char key);      //convierte w/a/s/d en una dirección, null si no es válida
+    Direction toDirection(char key)      //convierte w/a/s/d en una dirección, null si no es válida
+    {
+    	char k = Character.toLowerCase(key);    //así también aceptamos mayúsculas
+
+        if(k == 'w')
+                return Direction.UP;
+        else if(k == 'a')
+                return Direction.LEFT;
+        else if(k == 's')
+                return Direction.DOWN;
+        else if(k == 'd')
+                return Direction.RIGHT;
+
+        return null;                            //tecla no válida
+    }
 }
