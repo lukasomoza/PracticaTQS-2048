@@ -30,3 +30,8 @@ jobs:
 
       - name: Ejecutar tests (-ea activa los assert de los contratos)
         run: java -ea -jar junit.jar execute --class-path out --scan-class-path
+      
+      - name: Comprovar qualitat del codi (Checkstyle)
+        run: |
+          curl -sSL -o checkstyle.jar https://github.com/checkstyle/checkstyle/releases/download/checkstyle-10.21.4/checkstyle-10.21.4-all.jar
+          java -jar checkstyle.jar -c checkstyle.xml src test
