@@ -40,20 +40,23 @@ class LineMergerTest {
 		
 		
 		//Casos 2 - se juntan valores iguales
-		List<Block> compress5 = merger.getCompress(line(0,2,0,2));    //Particion, se comprimen y quedan uno al lado del otro dos bloques con valor igual 2
+		//Particion, se comprimen y quedan uno al lado del otro dos bloques con valor igual 2
+		List<Block> compress5 = merger.getCompress(line(0,2,0,2));
 		assertEquals(2, compress5.size());
 		assertEquals(2, compress5.get(0).getValue());
 		assertEquals(2, compress5.get(1).getValue());
 		
 		
-		List<Block> compress6 = merger.getCompress(line(0,4,4,2));    //Particion, se comprimen y quedan uno al lado del otro dos bloques con valor igual 4 y un blque valor 2 al final
+		//Particion, se comprimen y quedan uno al lado del otro dos bloques con valor igual 4 y un blque valor 2 al final
+		List<Block> compress6 = merger.getCompress(line(0,4,4,2));
 		assertEquals(3, compress6.size());
 		assertEquals(4, compress6.get(0).getValue());
 		assertEquals(4, compress6.get(1).getValue());
 		assertEquals(2, compress6.get(2).getValue());
 		
 		
-		List<Block> compress7 = merger.getCompress(line(2,0,0,2));    //Particion, se comprimen y quedan uno al lado del otro dos bloques con valor igual 2
+		//Particion, se comprimen y quedan uno al lado del otro dos bloques con valor igual 2
+		List<Block> compress7 = merger.getCompress(line(2,0,0,2));
 		assertEquals(2, compress7.size());
 		assertEquals(2, compress7.get(0).getValue());
 		assertEquals(2, compress7.get(1).getValue());
@@ -99,13 +102,16 @@ class LineMergerTest {
 
 		
 		
-		MergeResult r6 = merger.mergeLine(line(0,4,4,2));   //Particion, se mergean los 4s del medio y se crea un nuevo bloque de valor 8 a la izquierda del todo y a su lado se desplazo el valor 2, se crean tambien dos 0s al final
+		//Particion, se mergean los 4s del medio y se crea un nuevo bloque de valor 8 a la izquierda del todo
+		//y a su lado se desplazo el valor 2, se crean tambien dos 0s al final
+		MergeResult r6 = merger.mergeLine(line(0,4,4,2));
 		assertEquals(8,r6.points());
 		assertTrue(r6.changed());
 		assertArrayEquals(line(8,2,0,0), r6.line());
 
 
-		MergeResult r7 = merger.mergeLine(line(2,0,0,2));   //Particion, se mergean los 2s de las puntas y se crea un nuevo bloque de valor 4 a la izquierda del todo + tres 0s al final de la linea
+		//Particion, se mergean los 2s de las puntas y se crea un nuevo bloque de valor 4 a la izquierda del todo + tres 0s al final de la linea
+		MergeResult r7 = merger.mergeLine(line(2,0,0,2));
 		assertEquals(4,r7.points());
 		assertTrue(r7.changed());
 		assertArrayEquals(line(4,0,0,0), r7.line());

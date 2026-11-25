@@ -60,7 +60,8 @@ public class Game {
 		
 		if (gameOver) return false;                          //si el juego acabó ya no se puede mover
 		boolean changed = board.move(dir);
-		if (changed) {                                       // solo si cambió el estado del tablero se podrá actualizar el score y generar un nuevo bloque
+		// solo si cambió el estado del tablero se podrá actualizar el score y generar un nuevo bloque
+		if (changed) {
 		    score += board.getLastMovePoints();              // actualiza score
 		    generateRandomBlock();                           // genera nou bloque 
 		    if (board.contains(WIN_VALUE)) gameWon = true;   // comprueba condicion de victoria (llegar a 2048)

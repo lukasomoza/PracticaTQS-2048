@@ -15,9 +15,11 @@ public class LineMerger implements Merger {
     	
     	for(int i = 0; i < lineCompressed.size(); i++)    //Recorremos la compressio de la linea 
     	{
-    		if(i + 1 < lineCompressed.size() && lineCompressed.get(i).canMergeWith(lineCompressed.get(i + 1)))    //Comprobamos 1.que el siguiente elemento no sea fuera del line compressed, 2. que los dos bloques comprimidos son iguales
+    		//Comprobamos 1.que el siguiente elemento no sea fuera del line compressed, 2. que los dos bloques comprimidos son iguales
+    		if(i + 1 < lineCompressed.size() && lineCompressed.get(i).canMergeWith(lineCompressed.get(i + 1)))
     		{
-    			merged.add(new Block(lineCompressed.get(i).getValue() * 2));   //añadimos un nuevo bloque: resultado de la compresion de los 2 bloques iguales
+    			//añadimos un nuevo bloque: resultado de la compresion de los 2 bloques iguales
+    			merged.add(new Block(lineCompressed.get(i).getValue() * 2));
     			points += lineCompressed.get(i).getValue() * 2;    //se suman los puntos respectivos, resultado de la union de los 2 bloques
     			i++;       //saltamos de elemento 2 veces porque el siguiente al que estamos verificando ahora ya esta mergeado
     		}
@@ -33,7 +35,8 @@ public class LineMerger implements Merger {
 
     	Block[] lineResult = merged.toArray(new Block[0]);
 
-        boolean changed = !Arrays.equals(line, lineResult);     //si hay cambios entre las lineas se retorna true y se pasara como parametro al MergeResult que retornemos
+        //si hay cambios entre las lineas se retorna true y se pasara como parametro al MergeResult que retornemos
+        boolean changed = !Arrays.equals(line, lineResult);
 
         return new MergeResult(lineResult, points, changed);
     }
