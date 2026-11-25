@@ -31,7 +31,8 @@ class BoardTest {
 		assertNotNull(board.getBlock(3, 3));
 	}
 	
-	private boolean jumpAssertSetBlock(Board board,int fila, int columna, Block b) //creamos esta funcion para no tener que repetir codigo en cada try/catch
+	//creamos esta funcion para no tener que repetir codigo en cada try/catch
+	private boolean jumpAssertSetBlock(Board board,int fila, int columna, Block b)
 	{
 		try {
 			board.setBlock(fila, columna,b);   //intenta llamar a setBlock con esa fila y columna
@@ -64,7 +65,8 @@ class BoardTest {
 		board.setBlock(1, 2, b3);
 		assertEquals(8,board.getBlock(1, 2).getValue() );   //Sobrescribir una casilla ocupada
 		
-		assertTrue(jumpAssertSetBlock(board,-1,0,b1));     //Mirar si salta la precondición de que los elements no sean negativos, probamos con fila -1
+		//Mirar si salta la precondición de que los elements no sean negativos, probamos con fila -1
+		assertTrue(jumpAssertSetBlock(board,-1,0,b1));
 		assertTrue(jumpAssertSetBlock(board,4,0,b1));      //Valor limit:con fila 4
 		assertTrue(jumpAssertSetBlock(board,0,-1,b1));     //Valor limit:columna -1
 		assertTrue(jumpAssertSetBlock(board,0,4,b1));      //Valor limit:columna 4

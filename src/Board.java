@@ -56,7 +56,8 @@ public class Board {
 
 	public Block getBlock(int fila, int columna) {return board[fila][columna];}
 	public void setBlock(int fila, int columna, Block b) {
-		assert(fila >= 0 && fila <= SIZE - 1 && columna >=0 && columna <= SIZE -1 && b != null);     //Precondición: Filas y columnas dentro del tablero y bloque que no sea null
+		//Precondición: Filas y columnas dentro del tablero y bloque que no sea null
+		assert(fila >= 0 && fila <= SIZE - 1 && columna >=0 && columna <= SIZE -1 && b != null);
 		board[fila][columna] = b;
 
 	}	
