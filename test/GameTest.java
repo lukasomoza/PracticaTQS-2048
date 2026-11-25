@@ -244,4 +244,44 @@ class GameTest {
 		assertFalse(g4.isGameWon());
 		assertFalse(g4.isGameOver());
 	}
+	
+	@Test
+	void testMoveMockBoard() {
+	        MockBoard board;
+	        Game game;
+
+	        //Mock: el tablero no cambia → no suma puntos y no sale ningún bloque nuevo
+	        board = new MockBoard(false, 0, false, true);
+	        game = new Game(0, board, new MockRandomGenerator(0));
+	        assertFalse(game.move(Direction.LEFT));
+	        assertEquals(1, board.getMoveCalls());                   //Game ha llamado a board.move una vez
+	        assertEquals(Direction.LEFT, board.getLastDirection());  //con la dirección correcta
+	        assertEquals(0, game.getScore());
+	        assertEquals(16, board.getEmptyCells().size());          //no ha generado ningún bloque
+
+	        //Mock: el tablero cambia y gana 8 puntos → el score sube 8 y sale un bloque nuevo
+	        board = new MockBoard(true, 8, false, true);
+	        game = new Game(0, board, new MockRandomGenerator(0));   //el bloque nuevo irá a (0,0)
+	        assertTrue(game.move(Direction.UP));
+	        assertEquals(8, game.getScore());
+	        assertEquals(2, board.getBlock(0, 0).getValue());        //ha generado el bloque nuevo
+	        assertFalse(game.isGameWon());
+	        assertFalse(game.isGameOver());
+
+	        //Mock: después de mover, el tablero contiene 2048 → partida ganada
+	        board = new MockBoard(true, 2048, true, true);
+	        game = new Game(0, board, new MockRandomGenerator(0));
+	        game.move(Direction.LEFT);
+	        assertTrue(game.isGameWon());
+
+	        //Mock: después de mover, el tablero no se puede mover → game over
+	        board = new MockBoard(true, 4, false, false);
+	        game = new Game(0, board, new MockRandomGenerator(0));
+	        game.move(Direction.LEFT);
+	        assertTrue(game.isGameOver());
+
+	        //Mock: con la partida acabada, move no llega ni a llamar a board.move
+	        assertFalse(game.move(Direction.LEFT));
+	        assertEquals(1, board.getMoveCalls());                   //sigue siendo 1: la segunda vez no lo ha llamado
+	}
 }
