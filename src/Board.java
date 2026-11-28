@@ -205,25 +205,17 @@ public class Board {
 	}
 
 	private boolean invariant() {       //el tablero siempre existe, es SIZE*SIZE y no tiene casillas null
-		if(board == null)               //el tablero no se ha creado
-			return false;
+		boolean valid = board != null && board.length == SIZE;     //el tablero existe y tiene SIZE filas
 
-		if(board.length != SIZE)        //el tablero no tiene SIZE filas
-			return false;
-
-		for(int i = 0; i < SIZE; i++)
+		for(int i = 0; valid && i < SIZE; i++)                      //se para en cuanto algo no es válido
 		{
-			if(board[i] == null || board[i].length != SIZE)   //la fila no existe o no tiene SIZE columnas
-				return false;
+			valid = board[i] != null && board[i].length == SIZE;    //la fila existe y tiene SIZE columnas
 
-			for(int j = 0; j < SIZE; j++)
-			{
-				if(board[i][j] == null)     //hay una casilla sin bloque
-					return false;
-			}
+			for(int j = 0; valid && j < SIZE; j++)
+				valid = board[i][j] != null;                        //la casilla tiene bloque
 		}
 
-		return true;                    //se cumplen todas las condiciones
+		return valid;                   //true si se cumplen todas las condiciones
 	}
 
 }
