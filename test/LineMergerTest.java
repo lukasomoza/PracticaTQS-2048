@@ -65,6 +65,13 @@ class LineMergerTest {
 		assertEquals(0, compress8.size());
 	}
 	
+	//decision i condition coverage de mergeLine:
+		//D1: if(A && B), A = i+1 < size (hi ha següent), B = canMergeWith(següent)
+			//true:  r5 (0,2,0,2) → A=T, B=T (es fusionen els 2)
+			//false: r4 (2,4,2,8) → A=T, B=F (2 i 4 no es fusionen)
+			//false: r2 (0,0,0,2) → A=F (només hi ha un bloc, B no s'avalua)
+		//D2: while(merged.size() < line.length)
+			//true:  r2 (cal omplir amb 0s)      false: r4 (la línia ja té 4 blocs)
 	@Test
 	void testMergeLine()
 	{

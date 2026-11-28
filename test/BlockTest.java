@@ -52,7 +52,11 @@ class BlockTest {
 		assertEquals(false, b2.isEmpty());  //block con numero != 0, no esta vacio
 	}
 	
-	@Test 
+	//decision i condition coverage de canMergeWith:
+		//D1: if (other == null)                               --> true: b1.canMergeWith(null)            false: resta de casos
+		//D2: if (A && B),         A = mateix valor, B = valor != 0    --> true: b1/b2 (2,2)              false: b1/b3 (2,4)
+		//Condicions de D2: A=T, B=T: b1/b2 (2,2) | A=F: b1/b3 (2,4) (B no s'avalua) | A=T,B=F: b4/b5 (0,0)
+	@Test
 	void testCanMergeWith()
 	{
 		//Comprobamos si 2 bloques se pueden unir o no
@@ -128,6 +132,7 @@ class BlockTest {
 			3072,    //Particion invalida: 2048 + 1024, par pero no potencia de 2
 			4096     //Particion valida: se puede seguir jugando despues de 2048
 		};
+		
 		boolean[] validos = {
 			false, false, false, true, false, true, false, true,
 			false, false, true, false, true, false, false, true
