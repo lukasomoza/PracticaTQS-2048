@@ -739,5 +739,52 @@ class BoardTest {
             board.setMerger(new MockLineMerger(respuestas));
             assertTrue(jumpAssertMove(board, Direction.LEFT));       //Postcondición: lastMovePoints >= 0
     }
+    
+    @Test
+    void testMovePairwise() {
+            //Pairwise: A = dirección (4), B = nada/desplaza/fusiona (3), C = bloques en una línea/en las cuatro (2)
+            //24 combinaciones posibles -> 12 casos cubren todas las parejas A-B, A-C y B-C
+            int[][][] inicial = {
+                    {{2,4,0,0},{0,0,0,0},{0,0,0,0},{0,0,0,0}},      //1  LEFT  nada      una
+                    {{0,0,0,2},{0,4,0,0},{0,0,8,0},{0,2,0,4}},      //2  LEFT  desplaza  cuatro
+                    {{0,0,0,0},{2,2,0,0},{0,0,0,0},{0,0,0,0}},      //3  LEFT  fusiona   una
+                    {{0,0,0,2},{0,0,2,4},{0,8,4,2},{2,4,8,16}},     //4  RIGHT nada      cuatro
+                    {{0,0,0,0},{0,0,0,0},{4,0,0,0},{0,0,0,0}},      //5  RIGHT desplaza  una
+                    {{2,2,0,0},{0,4,0,4},{8,8,8,8},{2,0,0,2}},      //6  RIGHT fusiona   cuatro
+                    {{2,0,0,0},{4,0,0,0},{0,0,0,0},{0,0,0,0}},      //7  UP    nada      una
+                    {{0,0,0,0},{0,4,0,2},{0,0,8,0},{2,0,0,4}},      //8  UP    desplaza  cuatro
+                    {{0,0,0,0},{0,0,0,2},{0,0,0,0},{0,0,0,2}},      //9  UP    fusiona   una
+                    {{0,0,0,2},{0,0,8,4},{0,2,4,8},{2,4,2,16}},     //10 DOWN  nada      cuatro
+                    {{0,0,4,0},{0,0,0,0},{0,0,0,0},{0,0,0,0}},      //11 DOWN  desplaza  una
+                    {{2,0,8,2},{2,4,8,0},{0,0,8,0},{0,4,8,2}} };    //12 DOWN  fusiona   cuatro
+            Direction[] dirs = {Direction.LEFT, Direction.LEFT, Direction.LEFT,
+                    Direction.RIGHT, Direction.RIGHT, Direction.RIGHT,
+                    Direction.UP, Direction.UP, Direction.UP,
+                    Direction.DOWN, Direction.DOWN, Direction.DOWN};
+            int[][][] esperado = {
+                    {{2,4,0,0},{0,0,0,0},{0,0,0,0},{0,0,0,0}},
+                    {{2,0,0,0},{4,0,0,0},{8,0,0,0},{2,4,0,0}},
+                    {{0,0,0,0},{4,0,0,0},{0,0,0,0},{0,0,0,0}},
+                    {{0,0,0,2},{0,0,2,4},{0,8,4,2},{2,4,8,16}},
+                    {{0,0,0,0},{0,0,0,0},{0,0,0,4},{0,0,0,0}},
+                    {{0,0,0,4},{0,0,0,8},{0,0,16,16},{0,0,0,4}},
+                    {{2,0,0,0},{4,0,0,0},{0,0,0,0},{0,0,0,0}},
+                    {{2,4,8,2},{0,0,0,4},{0,0,0,0},{0,0,0,0}},
+                    {{0,0,0,4},{0,0,0,0},{0,0,0,0},{0,0,0,0}},
+                    {{0,0,0,2},{0,0,8,4},{0,2,4,8},{2,4,2,16}},
+                    {{0,0,0,0},{0,0,0,0},{0,0,0,0},{0,0,4,0}},
+                    {{0,0,0,0},{0,0,0,0},{0,0,16,0},{4,8,16,4}} };
+            boolean[] cambia = {false, true, true, false, true, true, false, true, true, false, true, true};
+            int[] puntos =     {0, 0, 4, 0, 0, 48, 0, 0, 4, 0, 0, 48};
+
+            for (int k = 0; k < inicial.length; k++) {
+                    Board board = new Board(inicial[k]);
+                    assertEquals(cambia[k], board.move(dirs[k]));
+                    assertArrayEquals(esperado[k], board.toInts());
+                    assertEquals(puntos[k], board.getLastMovePoints());
+            }
+    }
 }
+
+
 
