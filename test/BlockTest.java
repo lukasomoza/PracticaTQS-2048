@@ -104,6 +104,17 @@ class BlockTest {
 		boolean b2b3hash = b2.hashCode() == b3.hashCode();
 		assertFalse(b2b3hash);   //Particion, diferentes values, diferentes hash codes
 	}
-	
 
+	@Test
+	void testLoopIsPowerOfTwo() {
+		//Loop testing del while de isPowerOfTwo: da una vuelta por cada vez que el número se puede dividir entre 2
+		assertTrue(jumpAssertConstructor(3));       //0 vueltas: 3 es impar, no entra al while -> no es potencia de 2
+		assertFalse(jumpAssertConstructor(2));      //1 vuelta: 2 -> 1
+		assertTrue(jumpAssertConstructor(6));       //1 vuelta: 6 -> 3, sale del while pero no es 1 -> inválido
+		assertFalse(jumpAssertConstructor(4));      //2 vueltas: 4 -> 2 -> 1
+		assertTrue(jumpAssertConstructor(12));      //2 vueltas: 12 -> 6 -> 3 -> inválido
+		assertFalse(jumpAssertConstructor(64));     //valor típico: 6 vueltas
+		assertFalse(jumpAssertConstructor(1024));   //máximo - 1: 10 vueltas
+		assertFalse(jumpAssertConstructor(2048));   //máximo (objetivo del juego): 11 vueltas
+	}
 }
