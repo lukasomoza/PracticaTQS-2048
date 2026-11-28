@@ -141,4 +141,32 @@ class LineMergerTest {
 		assertArrayEquals(line(8,8,0,0), r11.line());
 	}
 
+	@Test
+	void testLoopMergeLine() {
+		//Loop testing del for de mergeLine: da una vuelta por cada bloque de la línea comprimida (máximo 4)
+		MergeResult r0 = merger.mergeLine(line(0,0,0,0));      //0 vueltas: línea vacía
+		assertArrayEquals(line(0,0,0,0), r0.line());
+		assertFalse(r0.changed());
+
+		MergeResult r1 = merger.mergeLine(line(0,0,0,4));      //1 vuelta: un solo bloque
+		assertArrayEquals(line(4,0,0,0), r1.line());
+		assertTrue(r1.changed());
+
+		MergeResult r2 = merger.mergeLine(line(2,4,0,0));      //2 vueltas: dos bloques distintos
+		assertArrayEquals(line(2,4,0,0), r2.line());
+		assertFalse(r2.changed());
+
+		MergeResult r3 = merger.mergeLine(line(2,4,8,0));      //máximo - 1: 3 vueltas
+		assertArrayEquals(line(2,4,8,0), r3.line());
+		assertFalse(r3.changed());
+
+		MergeResult r4 = merger.mergeLine(line(2,4,8,16));     //máximo: 4 vueltas, línea llena sin fusiones
+		assertArrayEquals(line(2,4,8,16), r4.line());
+		assertFalse(r4.changed());
+		assertEquals(0, r4.points());
+
+		MergeResult rSalto = merger.mergeLine(line(2,2,4,4));  //4 bloques pero solo 2 vueltas: cada fusión salta (i++)
+		assertArrayEquals(line(4,8,0,0), rSalto.line());
+		assertEquals(12, rSalto.points());
+	}
 }
