@@ -244,6 +244,38 @@ class GameTest {
 		assertFalse(g4.isGameWon());
 		assertFalse(g4.isGameOver());
 	}
+
+	// Path coverage del mètode move de Game: 6 camins possibles
+	//   C1: gameOver = true                                   → return false            (testMove: g2 després del game over)
+	//   C2: gameOver = false, changed = false                 → return false            (testMove: g0, tauler sense canvis)
+	//   C3: changed, no arriba a 2048, encara es pot moure    → return true             (testMove: g4, 512+512)
+	//   C4: changed, arriba a 2048, encara es pot moure       → gameWon                 (testMove: g3, 1024+1024)
+	//   C5: changed, no arriba a 2048, no es pot moure        → gameOver                (testMove: g2)
+	//   C6: changed, arriba a 2048 i no es pot moure          → gameWon i gameOver      (aquest test)
+	@Test
+	void testMovePathCoverage() {
+		// Camí C6: la fusió 1024+1024 fa 2048 i, amb el bloc nou a (3,3), el tauler queda ple sense moviments
+		int[][] winAndOver = {
+			    {2, 4, 2, 4},
+			    {4, 2, 4, 2},
+			    {2, 4, 2, 4},
+			    {1024, 1024, 8, 16}
+			};
+		Board b = new Board(winAndOver);
+		Game g = new Game(0, b, new MockRandomGenerator(0));		// única casella buida després de moure: (3,3)
+
+		assertTrue(g.move(Direction.LEFT));
+		assertEquals(2048, g.getScore());
+		int[][] esperat = {
+			    {2, 4, 2, 4},
+			    {4, 2, 4, 2},
+			    {2, 4, 2, 4},
+			    {2048, 8, 16, 2}
+			};
+		assertArrayEquals(esperat, b.toInts());
+		assertTrue(g.isGameWon());		// el primer if dins de changed és true
+		assertTrue(g.isGameOver());		// el segon if dins de changed també és true
+	}
 	
 	@Test
 	void testMoveMockBoard() {
