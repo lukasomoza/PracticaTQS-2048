@@ -88,6 +88,7 @@ class BlockTest {
 		assertFalse(b1.equals(null)); //Caso limite, 1 bloque con numero y otro que apunta a null no son iguales
 		assertFalse(b4.equals(null)); //Caso limite, 1 bloque que apunta a null y otro tiene valor 0 no son iguales
 		assertFalse(b1.equals("2"));  //Entrada invalida, objeto no perteneciente a la clase
+		assertTrue(b1.equals(b1));    //Particion, el mismo objeto (misma referencia) es igual a si mismo
 	}
 	
 	
