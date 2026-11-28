@@ -121,4 +121,73 @@ class GameControllerTest {
                 assertArrayEquals(esperado, view.getLastBoard());        //con los 2 bloques iniciales
                 assertEquals(0, view.getLastScore());                    //y score 0
         }
+        
+        
+        @Test
+        void testHandleKeyMockGame() {
+                //Caso 1: tecla de movimiento -> llama a move con la dirección correcta y pinta
+                MockGame game = new MockGame(16, false, false);
+                MockGameView view = new MockGameView();
+                GameController controller = new GameController(game, view);
+                controller.handleKey('a');
+                assertEquals(1, game.getMoveCalls());
+                assertEquals(Direction.LEFT, game.getLastDirection());
+                assertEquals(1, view.getRenderCalls());
+                assertEquals(16, view.getLastScore());                   //pinta el score que le da Game
+                assertFalse(view.isWinShown());
+                assertFalse(view.isGameOverShown());
+
+                //Caso 2: tecla inválida -> no llama a move ni pinta
+                game = new MockGame(0, false, false);
+                view = new MockGameView();
+                controller = new GameController(game, view);
+                controller.handleKey('x');
+                assertEquals(0, game.getMoveCalls());
+                assertEquals(0, view.getRenderCalls());
+
+                //Caso 3: 'r' -> llama a restart, no a move, y no comprueba victoria aunque esté ganado
+                game = new MockGame(0, true, false);
+                view = new MockGameView();
+                controller = new GameController(game, view);
+                controller.handleKey('r');
+                assertEquals(1, game.getRestartCalls());
+                assertEquals(0, game.getMoveCalls());
+                assertEquals(1, view.getRenderCalls());
+                assertFalse(view.isWinShown());
+
+                //Caso 4: partida ganada -> showWin
+                game = new MockGame(2048, true, false);
+                view = new MockGameView();
+                controller = new GameController(game, view);
+                controller.handleKey('w');
+                assertEquals(Direction.UP, game.getLastDirection());
+                assertTrue(view.isWinShown());
+                assertFalse(view.isGameOverShown());
+
+                //Caso 5: partida perdida -> showGameOver
+                game = new MockGame(100, false, true);
+                view = new MockGameView();
+                controller = new GameController(game, view);
+                controller.handleKey('s');
+                assertEquals(Direction.DOWN, game.getLastDirection());
+                assertFalse(view.isWinShown());
+                assertTrue(view.isGameOverShown());
+
+                //Caso 6: ganada y perdida a la vez -> solo showWin (el else if da prioridad a ganar)
+                game = new MockGame(2048, true, true);
+                view = new MockGameView();
+                controller = new GameController(game, view);
+                controller.handleKey('D');
+                assertEquals(Direction.RIGHT, game.getLastDirection());
+                assertTrue(view.isWinShown());
+                assertFalse(view.isGameOverShown());
+
+                //Caso 7: start -> llama a start de Game una vez y pinta
+                game = new MockGame(0, false, false);
+                view = new MockGameView();
+                controller = new GameController(game, view);
+                controller.start();
+                assertEquals(1, game.getStartCalls());
+                assertEquals(1, view.getRenderCalls());
+        }
 }
