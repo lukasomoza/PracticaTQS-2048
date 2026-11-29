@@ -119,6 +119,15 @@ class BoardTest {
 			}
 		}
 	}
+	//decision i condition coverage de canMove:
+		//D: if(A || (B && C) || (D && E))
+		//A = casella buida, B = i+1 < SIZE, C = es fusiona amb la de sota, D = j+1 < SIZE, E = es fusiona amb la de la dreta
+		//decisió true: tauler buit (A=T) | decisió false: tauler ple sense parelles (totes les caselles donen false)
+		//A=T: tauler buit                    A=F: tauler ple sense parelles
+		//B=T: files 0-2                      B=F: fila 3 (tauler ple sense parelles)
+		//C=T: parella vertical (0,0)-(1,0)   C=F: tauler ple sense parelles
+		//D=T: columnes 0-2                   D=F: columna 3 (tauler ple sense parelles)
+		//E=T: parella horitzontal (0,0)-(0,1) i (3,2)-(3,3)      E=F: tauler ple sense parelles
 	@Test
 	void testCanMove() {
 		Board board = new Board();

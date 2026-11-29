@@ -52,7 +52,11 @@ class BlockTest {
 		assertEquals(false, b2.isEmpty());  //block con numero != 0, no esta vacio
 	}
 	
-	@Test 
+	//decision i condition coverage de canMergeWith:
+		//D1: if (other == null)                               --> true: b1.canMergeWith(null)            false: resta de casos
+		//D2: if (A && B),         A = mateix valor, B = valor != 0    --> true: b1/b2 (2,2)              false: b1/b3 (2,4)
+		//Condicions de D2: A=T, B=T: b1/b2 (2,2) | A=F: b1/b3 (2,4) (B no s'avalua) | A=T,B=F: b4/b5 (0,0)
+	@Test
 	void testCanMergeWith()
 	{
 		//Comprobamos si 2 bloques se pueden unir o no
@@ -103,6 +107,42 @@ class BlockTest {
 		
 		boolean b2b3hash = b2.hashCode() == b3.hashCode();
 		assertFalse(b2b3hash);   //Particion, diferentes values, diferentes hash codes
+	}
+
+	@Test
+	void testBlockDataDriven()
+	{
+		//Data driven: cada valor de la tabla con si es valido o no para el constructor
+		int[] valores = {
+			-2048,   //Particion invalida: negativo potencia de 2
+			-2,      //Particion invalida: negativo par
+			-1,      //Valor frontera: justo por debajo de 0
+			0,       //Valor frontera: 0 = casilla vacia (valido)
+			1,       //Valor frontera: justo por encima de 0, 2^0 no es valido
+			2,       //Valor frontera: el primer valor valido
+			3,       //Valor frontera: justo por encima de 2, impar
+			4,       //Particion valida: potencia de 2
+			6,       //Particion invalida: par pero no potencia de 2
+			12,      //Particion invalida: multiplo de potencia de 2
+			1024,    //Particion valida: potencia de 2 grande
+			2047,    //Valor frontera: justo por debajo de 2048
+			2048,    //Valor frontera: objetivo del juego
+			2049,    //Valor frontera: justo por encima de 2048
+			3072,    //Particion invalida: 2048 + 1024, par pero no potencia de 2
+			4096     //Particion valida: se puede seguir jugando despues de 2048
+		};
+		
+		boolean[] validos = {
+			false, false, false, true, false, true, false, true,
+			false, false, true, false, true, false, false, true
+		};
+
+		for(int k = 0; k < valores.length; k++)
+		{
+			assertEquals(!validos[k], jumpAssertConstructor(valores[k]));   //salta la precondicion solo si no es valido
+			if(validos[k])
+				assertEquals(valores[k], new Block(valores[k]).getValue());  //si es valido, guarda el valor
+		}
 	}
 
 	@Test
